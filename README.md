@@ -20,6 +20,12 @@ Save a plot of target vs prediction:
 python -m src.main --data data/nguyen1.csv --plot-out docs/plots/nguyen1_fit.png
 ```
 
+Log best loss per generation:
+
+```bash
+python -m src.main --data data/nguyen1.csv --log-out docs/results/nguyen1_log.csv
+```
+
 Run experiments:
 
 ```bash

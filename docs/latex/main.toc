@@ -1,0 +1,15 @@
+\xpg@aux {}{persian}
+\contentsline {chapter}{\numberline {\LRE {۱}}مقدمه}{\LRE {۲}}{chapter.1}%
+\contentsline {section}{\numberline {\LRE {۱}.\LRE {۱}}صورت مسئله}{\LRE {۲}}{section.1.1}%
+\contentsline {section}{\numberline {\LRE {۱}.\LRE {۲}}دستاوردها}{\LRE {۲}}{section.1.2}%
+\contentsline {chapter}{\numberline {\LRE {۲}}روش}{\LRE {۳}}{chapter.2}%
+\contentsline {section}{\numberline {\LRE {۲}.\LRE {۱}}نمایش}{\LRE {۳}}{section.2.1}%
+\contentsline {section}{\numberline {\LRE {۲}.\LRE {۲}}تابع هزینه}{\LRE {۳}}{section.2.2}%
+\contentsline {section}{\numberline {\LRE {۲}.\LRE {۳}}عملگرهای ژنتیکی}{\LRE {۳}}{section.2.3}%
+\contentsline {chapter}{\numberline {\LRE {۳}}آزمایش‌ها}{\LRE {۴}}{chapter.3}%
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۱}}اندازه جمعیت}{\LRE {۴}}{section.3.1}%
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۲}}حذف عملگر}{\LRE {۴}}{section.3.2}%
+\contentsline {chapter}{\numberline {\LRE {۴}}نتایج}{\LRE {۵}}{chapter.4}%
+\contentsline {section}{\numberline {\LRE {۴}.\LRE {۱}}نتایج کمی}{\LRE {۵}}{section.4.1}%
+\contentsline {section}{\numberline {\LRE {۴}.\LRE {۲}}نتایج کیفی}{\LRE {۵}}{section.4.2}%
+\contentsline {chapter}{\numberline {\LRE {۵}}جمع‌بندی}{\LRE {۶}}{chapter.5}%

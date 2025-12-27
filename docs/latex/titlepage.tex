@@ -1,0 +1,25 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[AccentLight] (current page.north west) rectangle ([yshift=-6.2cm]current page.north east);
+  \fill[Accent] ([xshift=-1.4cm,yshift=-1.1cm]current page.north east) circle (1.15cm);
+  \fill[Accent] ([xshift=-3.6cm,yshift=-2.6cm]current page.north east) circle (0.55cm);
+  \draw[Accent, line width=2pt] ([xshift=1.6cm,yshift=-7.4cm]current page.north west) --
+    ([xshift=1.6cm,yshift=2.0cm]current page.south west);
+\end{tikzpicture}
+
+\vspace*{2.2cm}
+\begin{flushright}
+  {\headingfont\bfseries\fontsize{32}{38}\selectfont \DocTitle\par}
+  \vspace{6pt}
+  {\headingfont\bfseries\large\color{Muted}\DocSubtitle\par}
+  \vspace{16pt}
+  {\rule{0.55\textwidth}{1.2pt}\par}
+  \vspace{18pt}
+  {\normalsize\DocAuthor\par}
+  {\small\color{Muted}\DocAffiliation\par}
+  \vspace{10pt}
+  {\small\color{Muted}\DocDate\quad\textbullet\quad\DocVersion\par}
+\end{flushright}
+\vfill
+\end{titlepage}

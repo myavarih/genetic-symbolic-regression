@@ -1,0 +1,104 @@
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tcolorbox}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\pgfplotsset{compat=1.18}
+\geometry{a4paper, margin=28mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.06}
+
+\definecolor{Ink}{HTML}{111827}
+\definecolor{Muted}{HTML}{6B7280}
+\definecolor{Accent}{HTML}{0F766E}
+\definecolor{AccentLight}{HTML}{D1FAE5}
+
+\ifrtl
+  \setdefaultlanguage{farsi}
+  \setotherlanguage{english}
+\else
+  \setdefaultlanguage{english}
+\fi
+
+\IfFileExists{\DocFontPath\DocMainFontFile}{%
+  \setmainfont[Path=\DocFontPath]{\DocMainFontFile}%
+}{%
+  \setmainfont{\DocMainFont}%
+}
+\IfFileExists{\DocFontPath\DocHeadingFontFile}{%
+  \newfontfamily\headingfont[Path=\DocFontPath]{\DocHeadingFontFile}%
+}{%
+  \newfontfamily\headingfont{\DocHeadingFont}%
+}
+\IfFileExists{\DocFontPath\DocSansFontFile}{%
+  \setsansfont[Path=\DocFontPath]{\DocSansFontFile}%
+}{%
+  \setsansfont{\DocSansFont}%
+}
+\IfFileExists{\DocFontPath\DocMonoFontFile}{%
+  \setmonofont[Path=\DocFontPath]{\DocMonoFontFile}%
+}{%
+  \setmonofont{\DocMonoFont}%
+}
+
+\titleformat{\chapter}
+  {\headingfont\Huge\color{Ink}}
+  {\thechapter}{1em}{}
+\titleformat{\section}
+  {\headingfont\Large\color{Accent}}
+  {\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\headingfont\large\color{Ink}}
+  {\thesubsection}{0.8em}{}
+\titleformat{name=\chapter,numberless}
+  {\headingfont\bfseries\Huge\color{Ink}}{}{0pt}{}
+\titleformat{name=\section,numberless}
+  {\headingfont\bfseries\Large\color{Accent}}{}{0pt}{}
+\titleformat{name=\subsection,numberless}
+  {\headingfont\bfseries\large\color{Ink}}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-6pt}{18pt}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\DocTitle}
+\fancyhead[R]{\leftmark}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Accent,
+  urlcolor=Accent,
+  citecolor=Accent
+}
+
+\setlist[itemize]{leftmargin=1.6em, itemsep=2pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=2pt, topsep=4pt}
+
+\newtcolorbox{infobox}{
+  colback=AccentLight,
+  colframe=Accent,
+  arc=6pt,
+  boxrule=0pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt
+}

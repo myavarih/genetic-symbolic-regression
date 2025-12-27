@@ -1,0 +1,22 @@
+# Fdb version 4
+["pdflatex"] 1766836813.13114 "/home/mohammad/Projects/Genetic/docs/latex/main.tex" "main.pdf" "main" 1766836813.22092 2
+  "/home/mohammad/Projects/Genetic/docs/latex/main.tex" 1766836538.40779 305 1ae7018e7384e1ce2fc575b809d10b6f ""
+  "/usr/share/texmf-dist/fonts/map/fontname/texfonts.map" 1755987285 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/share/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1755987285 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
+  "/usr/share/texmf-dist/tex/latex/base/report.cls" 1755987285 23203 7ac64169eac711b8259b91f4833984f3 ""
+  "/usr/share/texmf-dist/tex/latex/base/size11.clo" 1755987285 8464 e73911cdcc738e82d6adccd28e654bb1 ""
+  "/usr/share/texmf-dist/tex/latex/fontspec/fontspec.sty" 1755987285 3755 4872b99d810c024f9c09bb1c62ffee3b ""
+  "/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def" 1755987285 29785 9f93ab201fe5dd053afcc6c1bcf7d266 ""
+  "/usr/share/texmf-dist/tex/latex/l3kernel/expl3.sty" 1755987285 6565 f51d809db6193fae7b06c1bc26ca8f75 ""
+  "/usr/share/texmf-dist/tex/latex/l3packages/xparse/xparse.sty" 1755987285 9783 ab4bee47700c04aadedb8da27591b0ab ""
+  "/usr/share/texmf-dist/web2c/texmf.cnf" 1755987285 42087 b0f9697c952c8f5a8eede4134282cb0d ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1765875519 2008555 7b7c3a6e7e31c113d926ae6b0671e9a3 ""
+  "main.aux" 1766836813.12864 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "main.tex" 1766836538.40779 305 1ae7018e7384e1ce2fc575b809d10b6f ""
+  "metadata.tex" 1766836808.39642 672 798ab2c12f30653b999a70593de1735c ""
+  "preamble.tex" 1766836812.78872 1999 dad1e176d05c2be05e4bf146432bd217 ""
+  (generated)
+  "main.aux"
+  "main.log"
+  "main.pdf"
+  (rewritten before read)
