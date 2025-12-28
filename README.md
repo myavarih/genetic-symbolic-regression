@@ -20,6 +20,12 @@ Save a plot of target vs prediction:
 python -m src.main --data data/nguyen1.csv --plot-out docs/plots/nguyen1_fit.png
 ```
 
+Use the postfix (bottom-up) evaluator:
+
+```bash
+python -m src.main --data data/nguyen1.csv --eval-method postfix
+```
+
 Log best loss per generation:
 
 ```bash

@@ -1,15 +1,23 @@
 \xpg@aux {}{persian}
 \contentsline {chapter}{\numberline {\LRE {۱}}مقدمه}{\LRE {۲}}{chapter.1}%
-\contentsline {section}{\numberline {\LRE {۱}.\LRE {۱}}صورت مسئله}{\LRE {۲}}{section.1.1}%
-\contentsline {section}{\numberline {\LRE {۱}.\LRE {۲}}دستاوردها}{\LRE {۲}}{section.1.2}%
-\contentsline {chapter}{\numberline {\LRE {۲}}روش}{\LRE {۳}}{chapter.2}%
-\contentsline {section}{\numberline {\LRE {۲}.\LRE {۱}}نمایش}{\LRE {۳}}{section.2.1}%
-\contentsline {section}{\numberline {\LRE {۲}.\LRE {۲}}تابع هزینه}{\LRE {۳}}{section.2.2}%
-\contentsline {section}{\numberline {\LRE {۲}.\LRE {۳}}عملگرهای ژنتیکی}{\LRE {۳}}{section.2.3}%
-\contentsline {chapter}{\numberline {\LRE {۳}}آزمایش‌ها}{\LRE {۴}}{chapter.3}%
-\contentsline {section}{\numberline {\LRE {۳}.\LRE {۱}}اندازه جمعیت}{\LRE {۴}}{section.3.1}%
-\contentsline {section}{\numberline {\LRE {۳}.\LRE {۲}}حذف عملگر}{\LRE {۴}}{section.3.2}%
-\contentsline {chapter}{\numberline {\LRE {۴}}نتایج}{\LRE {۵}}{chapter.4}%
-\contentsline {section}{\numberline {\LRE {۴}.\LRE {۱}}نتایج کمی}{\LRE {۵}}{section.4.1}%
-\contentsline {section}{\numberline {\LRE {۴}.\LRE {۲}}نتایج کیفی}{\LRE {۵}}{section.4.2}%
-\contentsline {chapter}{\numberline {\LRE {۵}}جمع‌بندی}{\LRE {۶}}{chapter.5}%
+\contentsline {section}{\numberline {\LRE {۱}.\LRE {۱}}منابع}{\LRE {۲}}{section.1.1}%
+\contentsline {section}{\numberline {\LRE {۱}.\LRE {۲}}نحوه استفاده از هوش مصنوعی}{\LRE {۳}}{section.1.2}%
+\contentsline {section}{\numberline {\LRE {۱}.\LRE {۳}}روند پیاده‌سازی}{\LRE {۳}}{section.1.3}%
+\contentsline {chapter}{\numberline {\LRE {۲}}مبانی نظری}{\LRE {۴}}{chapter.2}%
+\contentsline {section}{\numberline {\LRE {۲}.\LRE {۱}}رگرسیون نمادین}{\LRE {۴}}{section.2.1}%
+\contentsline {section}{\numberline {\LRE {۲}.\LRE {۲}}برنامه‌نویسی ژنتیکی}{\LRE {۴}}{section.2.2}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۱}}تولید جمعیت اولیه}{\LRE {۴}}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۲}}سنجش جمعیت}{\LRE {۴}}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۳}}انتخاب نمونه برای ایجاد تغییر}{\LRE {۵}}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۴}}elitism}{\LRE {۵}}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۵}}crossover}{\LRE {۵}}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۶}}mutation}{\LRE {۵}}{subsection.2.2.6}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۷}}کدگذاری مسئله}{\LRE {۵}}{subsection.2.2.7}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۸}}کنترل جمعیت}{\LRE {۵}}{subsection.2.2.8}%
+\contentsline {chapter}{\numberline {\LRE {۳}}آزمایش‌ها}{\LRE {۷}}{chapter.3}%
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۱}}اندازه جمعیت}{\LRE {۷}}{section.3.1}%
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۲}}حذف عملگر}{\LRE {۷}}{section.3.2}%
+\contentsline {chapter}{\numberline {\LRE {۴}}نتایج}{\LRE {۸}}{chapter.4}%
+\contentsline {section}{\numberline {\LRE {۴}.\LRE {۱}}نتایج کمی}{\LRE {۸}}{section.4.1}%
+\contentsline {section}{\numberline {\LRE {۴}.\LRE {۲}}نتایج کیفی}{\LRE {۸}}{section.4.2}%
+\contentsline {chapter}{\numberline {\LRE {۵}}جمع‌بندی}{\LRE {۹}}{chapter.5}%

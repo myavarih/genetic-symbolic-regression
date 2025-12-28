@@ -18,7 +18,9 @@ def mean_squared_error(y_true: Sequence[float], y_pred: Sequence[float]) -> floa
     return total / len(y_true)
 
 
-def evaluate_tree(tree: Node, xs: Iterable[float]) -> List[float]:
+def evaluate_tree(tree: Node, xs: Iterable[float], method: str = "recursive") -> List[float]:
+    if method != "recursive":
+        raise ValueError("evaluation_method must be 'recursive'")
     return [tree.evaluate(x) for x in xs]
 
 
@@ -27,14 +29,15 @@ def tree_mse(
     xs: Sequence[float],
     ys: Sequence[float],
     non_finite_penalty: float = 1e12,
+    method: str = "recursive",
 ) -> float:
     if len(xs) != len(ys):
         raise ValueError("xs and ys must be the same length")
     if not xs:
         raise ValueError("xs and ys must be non-empty")
     total = 0.0
-    for x, y in zip(xs, ys):
-        pred = tree.evaluate(x)
+    preds = evaluate_tree(tree, xs, method=method)
+    for pred, y in zip(preds, ys):
         if not math.isfinite(pred):
             return non_finite_penalty
         diff = pred - y

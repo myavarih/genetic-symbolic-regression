@@ -1,8 +1,8 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2026/dev/Arch Linux) (preloaded format=xelatex 2025.12.16)  27 DEC 2025 15:42
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2026/dev/Arch Linux) (preloaded format=xelatex 2025.12.16)  28 DEC 2025 22:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**main.tex --shell-escape
+**./main.tex --shell-escape
 (./main.tex
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1131,7 +1131,18 @@ Space,Path=fonts/].
 (fontspec)             <->"[fonts/JetBrainsMonoNerdFontMono-Regular.ttf]/OT:scr
 ipt=latn;language=dflt;"
 
-Package hyperref Info: Option `colorlinks' set `true' on input line 90.
+
+Package fontspec Info: 
+(fontspec)             Font family 'Peyda-Regular.ttf(1)' created for font
+(fontspec)             'Peyda-Regular.ttf' with options [Path=fonts/].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[fonts/Peyda-Regular.ttf]/OT:language=dflt;"
+
+Package hyperref Info: Option `colorlinks' set `true' on input line 96.
 )
 (/usr/share/texmf-dist/tex/xelatex/bidi/report-xetex-bidi.def
 File: report-xetex-bidi.def 2025/02/02 v0.9 bidi adaptations for standard repor
@@ -1139,7 +1150,7 @@ t class for XeTeX engine
 )
 
 Package fontspec Info: 
-(fontspec)             Font family 'Peyda-Regular.ttf(1)' created for font
+(fontspec)             Font family 'Peyda-Regular.ttf(2)' created for font
 (fontspec)             'Peyda-Regular.ttf' with options
 (fontspec)             [Ligatures=TeX,Path=fonts/,Script=Arabic].
 (fontspec)              
@@ -1971,7 +1982,7 @@ Package pgfplots notification 'compat/show suggested version=true': document ha
 s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 Package microtype Info: Character `\AE ' is missing
-(microtype)             in font `\TU/Peyda-Regular.ttf(1)/m/n/10.95'.
+(microtype)             in font `\TU/Peyda-Regular.ttf(2)/m/n/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
 (./titlepage.tex
 Package microtype Info: Loading generic protrusion settings for font family
@@ -1997,7 +2008,7 @@ Package microtype Info: Character `\AE ' is missing
 (microtype)             in font `\TU/Peyda-ExtraBold.ttf(0)/b/n/12'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `\AE ' is missing
-(microtype)             in font `\TU/Peyda-Regular.ttf(1)/m/n/10'.
+(microtype)             in font `\TU/Peyda-Regular.ttf(2)/m/n/10'.
 (microtype)             Ignoring protrusion settings for this character.
 Missing character: There is no ‏ (U+200F) in font [fonts/Peyda-Regular.ttf]/OT:
 script=arab;language=dflt;mapping=tex-text;!
@@ -2007,17 +2018,17 @@ script=arab;language=dflt;mapping=tex-text;!
 
 ])
 Package microtype Info: Character `\AE ' is missing
-(microtype)             in font `\TU/Peyda-Regular.ttf(1)/m/n/24.88'.
+(microtype)             in font `\TU/Peyda-Regular.ttf(2)/m/n/24.88'.
 (microtype)             Ignoring protrusion settings for this character.
 
 
-LaTeX Font Warning: Font shape `TU/Peyda-Regular.ttf(1)/b/n' undefined
-(Font)              using `TU/Peyda-Regular.ttf(1)/m/n' instead on input line 9
+LaTeX Font Warning: Font shape `TU/Peyda-Regular.ttf(2)/b/n' undefined
+(Font)              using `TU/Peyda-Regular.ttf(2)/m/n' instead on input line 9
 .
 
 (./main.toc
 Package microtype Info: Character `\AE ' is missing
-(microtype)             in font `\TU/Peyda-Regular.ttf(1)/b/n/10.95'.
+(microtype)             in font `\TU/Peyda-Regular.ttf(2)/b/n/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `\AE ' is missing
 (microtype)             in font `\TU/Peyda-Regular.ttf(0)/m/n/8'.
@@ -2045,45 +2056,154 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 ] (./sections/01-introduction.tex
 فصل \LRE {۱}.
 Package microtype Info: Character `\AE ' is missing
-(microtype)             in font `\TU/Peyda-Regular.ttf(1)/m/n/20.74'.
+(microtype)             in font `\TU/Peyda-Regular.ttf(2)/m/n/20.74'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `\AE ' is missing
-(microtype)             in font `\TU/Peyda-Regular.ttf(1)/b/n/20.74'.
+(microtype)             in font `\TU/Peyda-Regular.ttf(2)/b/n/20.74'.
 (microtype)             Ignoring protrusion settings for this character.
 Package microtype Info: Character `\AE ' is missing
-(microtype)             in font `\TU/Peyda-Regular.ttf(1)/b/n/24.88'.
+(microtype)             in font `\TU/Peyda-Regular.ttf(2)/b/n/24.88'.
 (microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `JetBrainsMonoNerdFontMono-Regular.ttf' (encoding: TU).
+
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+Overfull \hbox (22.38809pt too wide) in paragraph at lines 2--4
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 این پروژه به طور خلاصه درباره پیاده‌سازی [
+][]\TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n/10.95 symbolic regression[]
+ []\TU/Peyda-Regular.ttf(2)/b/n/10.95 با استفاده از [][]\TU/JetBrainsMonoNerdFo
+ntMono-Regular.ttf(0)/m/n/10.95 genetic programming[][]
+ []
+
 Package microtype Info: Character `\AE ' is missing
 (microtype)             in font `\TU/Peyda-ExtraBold.ttf(0)/m/n/14.4'.
 (microtype)             Ignoring protrusion settings for this character.
-) (./sections/02-method.tex
 
+Overfull \hbox (12.43102pt too wide) in paragraph at lines 13--14
+[][]\TU/Peyda-Regular.ttf(2)/b/n/10.95 از اسلایدهای دکتر عبدی و ویدیوهای دکتر م
+حمدی برای درک بهتر تئوری‌های پیش‌نیاز مبحث ژنتیک استفاده[]
+ []
+
+
+LaTeX Font Warning: Font shape `TU/Peyda-Regular.ttf(0)/b/n' undefined
+(Font)              using `TU/Peyda-Regular.ttf(0)/m/n' instead on input line 1
+6.
+
+Package microtype Info: Character `\AE ' is missing
+(microtype)             in font `\TU/Peyda-Regular.ttf(0)/b/n/10.95'.
+(microtype)             Ignoring protrusion settings for this character.
+
+Overfull \hbox (7.76271pt too wide) in paragraph at lines 27--28
+[][]\TU/Peyda-Regular.ttf(2)/b/n/10.95 کدگذاری مسئله ابتدا برایم ناواضح بود (ال
+بته بعد از خواندن این مطالب هم همچنان از لحاظ پیاده‌سازی[]
+ []
+
+
+Overfull \hbox (5.51064pt too wide) in paragraph at lines 33--34
+[][]\TU/Peyda-Regular.ttf(2)/b/n/10.95 این مطلب دو روش انتخاب [][]\TU/JetBrains
+MonoNerdFontMono-Regular.ttf(0)/m/n/10.95 tournament selection[] []\TU/Peyda-Re
+gular.ttf(2)/b/n/10.95 و [][]\TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n/1
+0.95 roulette selection[] []\TU/Peyda-Regular.ttf(2)/b/n/10.95 و همچنین[]
+ []
+
+
+Overfull \hbox (0.78021pt too wide) in paragraph at lines 35--36
+[][]\TU/Peyda-Regular.ttf(2)/b/n/10.95 همچنین از هوش مصنوعی برای یادگیری، کمک د
+ر پیاده‌سازی و کمک در طراحی قالب گزارش‌ها استفاده[]
+ []
+
+
+
+Package microtype Info: Character `\AE ' is missing
+(microtype)             in font `\TU/Peyda-Regular.ttf(0)/m/n/14.4'.
+(microtype)             Ignoring protrusion settings for this character.
+Package microtype Info: Character `\AE ' is missing
+(microtype)             in font `\TU/Peyda-Regular.ttf(2)/m/n/14.4'.
+(microtype)             Ignoring protrusion settings for this character.
 [2
 
 
 ]
-فصل \LRE {۲}.
-) (./sections/03-experiments.tex
+Overfull \hbox (4.63367pt too wide) in paragraph at lines 46--48
+[][]\TU/Peyda-Regular.ttf(2)/b/n/10.95 کمک در درآوردن قالب [][]\TU/JetBrainsMon
+oNerdFontMono-Regular.ttf(0)/m/n/10.95 LaTeX[] []\TU/Peyda-Regular.ttf(2)/b/n/1
+0.95 برای گزارش: قالب [][]\TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n/10.9
+5 LaTeX[] []\TU/Peyda-Regular.ttf(2)/b/n/10.95 توسط هوش مصنوعی تنظیم شده است (م
+تن‌ها[]
+ []
 
-[3
+
+Overfull \hbox (4.69301pt too wide) in paragraph at lines 54--56
+[][]\TU/Peyda-Regular.ttf(2)/b/n/10.95 اول کلاس نود (+ انواع آن) و عملگرهای مور
+د نیاز پیاده‌سازی شد (بعضی عملگرها نیاز به امن‌سازی داشتند). []
+ []
+
+
+Overfull \hbox (10.10962pt too wide) in paragraph at lines 64--67
+[][]\TU/Peyda-Regular.ttf(2)/b/n/10.95 با در نظر گرفتن نکته مطرح شده در گروه در
+باره محدودیت عمق درخت، این محدودیت اضافه شد و اطمینان[]
+ []
+
+) (./sections/02-method.tex
+
+[3]
+فصل \LRE {۲}.
+
+Overfull \hbox (3.52129pt too wide) in paragraph at lines 6--13
+[][]\TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n/10.95 genetic programming[
+] []\TU/Peyda-Regular.ttf(2)/b/n/10.95 روشی مبتنی بر تکامل است که در آن هر فرد 
+یک برنامه (یا درخت عبارت) را نمایش[]
+ []
+
+
+Overfull \hbox (10.75436pt too wide) in paragraph at lines 6--13
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 به سمت جواب‌های بهتر هدایت می‌شود. معیار ب
+هبود، تابع هزینه یا خطا است که کیفیت هر فرد را اندازه می‌گیرد.[]
+ []
+
+Package microtype Info: Character `\AE ' is missing
+(microtype)             in font `\TU/Peyda-ExtraBold.ttf(0)/m/n/12'.
+(microtype)             Ignoring protrusion settings for this character.
+
+
+[4
 
 ]
+Overfull \hbox (4.83774pt too wide) in paragraph at lines 31--35
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 برای انتخاب نمونه برای ایجاد تغییر راه های
+ مختلفی هست. الگوریتم مورد استفاده باید در عین کارایی پیچیدگی[]
+ []
+
+
+Overfull \hbox (11.14857pt too wide) in paragraph at lines 55--59
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 فرآیند [][]\TU/JetBrainsMonoNerdFontMono-R
+egular.ttf(0)/m/n/10.95 crossover[] []\TU/Peyda-Regular.ttf(2)/b/n/10.95 در کل 
+برای ترکیب دو جواب خوب به امید به دست آوردن جوابی بهتر است. در این کدگذاری[]
+ []
+
+
+
+[5]) (./sections/03-experiments.tex
+
+[6]
 فصل \LRE {۳}.
 ) (./sections/04-results.tex
 
-[4
+[7
 
 ]
 فصل \LRE {۴}.
 ) (./sections/05-conclusion.tex
 
-[5
+[8
 
 ]
 فصل \LRE {۵}.
 )
 
-[6
+[9
 
 ] (./main.aux)
  ***********
@@ -2095,15 +2215,15 @@ L3 programming layer <2025-01-18>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: A13928387889232D710980EA07275EE0;1775.
+(rerunfilecheck)             Checksum: AA4A40E4CA424DD21F170A2F5C71C849;3399.
  ) 
 Here is how much of TeX's memory you used:
- 44853 strings out of 475836
- 1119608 string characters out of 5775613
- 1603529 words of memory out of 5000000
- 67113 multiletter control sequences out of 15000+600000
- 562152 words of font info for 73 fonts, out of 8000000 for 9000
+ 44908 strings out of 475836
+ 1121400 string characters out of 5775613
+ 1615447 words of memory out of 5000000
+ 67163 multiletter control sequences out of 15000+600000
+ 562192 words of font info for 78 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 103i,5n,104p,1249b,958s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 103i,11n,104p,1251b,1080s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (7 pages).
+Output written on main.pdf (10 pages).

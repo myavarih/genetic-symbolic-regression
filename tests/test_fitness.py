@@ -29,3 +29,4 @@ def test_tree_mse_non_finite_penalty() -> None:
     xs = [0.0, 1.0]
     ys = [0.0, 1.0]
     assert math.isclose(tree_mse(tree, xs, ys, non_finite_penalty=123.0), 123.0, rel_tol=1e-09, abs_tol=1e-09)
+

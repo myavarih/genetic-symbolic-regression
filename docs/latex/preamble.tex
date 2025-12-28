@@ -55,6 +55,12 @@
 }{%
   \setmonofont{\DocMonoFont}%
 }
+\IfFileExists{\DocFontPath\DocMainFontFile}{%
+  \newfontfamily\arabicfonttt[Path=\DocFontPath]{\DocMainFontFile}%
+}{%
+  \newfontfamily\arabicfonttt{\DocMainFont}%
+}
+\newcommand{\EN}[1]{\textenglish{#1}}
 
 \titleformat{\chapter}
   {\headingfont\Huge\color{Ink}}

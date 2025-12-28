@@ -10,7 +10,6 @@ def load_csv_xy(path: Path) -> Tuple[List[float], List[float]]:
     ys: List[float] = []
     with path.open(newline="") as f:
         reader = csv.reader(f)
-        header = next(reader, None)
         for row in reader:
             if not row:
                 continue

@@ -24,6 +24,7 @@ class EvolutionConfig:
     max_nodes: Optional[int] = None
     max_crossover_attempts: int = 25
     non_finite_penalty: float = 1e12
+    evaluation_method: str = "recursive"
 
     def __post_init__(self) -> None:
         if self.population_size < 1:
@@ -34,6 +35,8 @@ class EvolutionConfig:
             raise ValueError("crossover_rate must be between 0 and 1")
         if not 0.0 <= self.mutation_rate <= 1.0:
             raise ValueError("mutation_rate must be between 0 and 1")
+        if self.evaluation_method != "recursive":
+            raise ValueError("evaluation_method must be 'recursive'")
 
 
 def initialize_population(
@@ -49,9 +52,15 @@ def evaluate_population(
     xs: Sequence[float],
     ys: Sequence[float],
     non_finite_penalty: float = 1e12,
+    method: str = "recursive",
 ) -> List[Individual]:
     return [
-        Individual(tree=tree, loss=tree_mse(tree, xs, ys, non_finite_penalty))
+        Individual(
+            tree=tree,
+            loss=tree_mse(
+                tree, xs, ys, non_finite_penalty=non_finite_penalty, method=method
+            ),
+        )
         for tree in population
     ]
 
@@ -78,7 +87,11 @@ def evolve_generation(
     evolution_config: EvolutionConfig,
 ) -> Tuple[List[Node], List[Individual]]:
     evaluated = evaluate_population(
-        population, xs, ys, evolution_config.non_finite_penalty
+        population,
+        xs,
+        ys,
+        evolution_config.non_finite_penalty,
+        method=evolution_config.evaluation_method,
     )
     evaluated.sort(key=lambda ind: ind.loss)
     elites = [ind.tree for ind in evaluated[: min(evolution_config.elitism, len(evaluated))]]

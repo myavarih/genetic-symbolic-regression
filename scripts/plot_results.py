@@ -8,7 +8,6 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.data import load_csv_xy
-from src.trees import Node
 
 
 def parse_args() -> argparse.Namespace:
