@@ -25,7 +25,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--generations", type=int, default=50)
     parser.add_argument("--runs", type=int, default=3)
-    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-depth", type=int, default=4)
     parser.add_argument("--p-terminal", type=float, default=0.3)
     parser.add_argument("--p-constant", type=float, default=0.5)

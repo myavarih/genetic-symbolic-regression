@@ -1,0 +1,13 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{\PYGZus{}\PYGZus{}future\PYGZus{}\PYGZus{}}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{annotations}
+
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{dataclasses}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{dataclass}
+
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{src}\PYG{n+nn}{.}\PYG{n+nn}{trees}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{Node}
+
+
+\PYG{n+nd}{@dataclass}\PYG{p}{(}\PYG{n}{frozen}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{Individual}\PYG{p}{:}
+    \PYG{n}{tree}\PYG{p}{:} \PYG{n}{Node}
+    \PYG{n}{loss}\PYG{p}{:} \PYG{n+nb}{float}
+\end{MintedVerbatim}

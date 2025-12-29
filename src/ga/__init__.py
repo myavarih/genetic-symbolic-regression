@@ -7,7 +7,6 @@ from .operators import (
     subtree_crossover,
     subtree_mutation,
     tree_depth,
-    tree_size,
 )
 from .evolution import EvolutionConfig, evaluate_population, evolve_generation, initialize_population
 from .selection import roulette_selection, tournament_selection
@@ -22,7 +21,6 @@ __all__ = [
     "subtree_crossover",
     "subtree_mutation",
     "tree_depth",
-    "tree_size",
     "EvolutionConfig",
     "evaluate_population",
     "evolve_generation",

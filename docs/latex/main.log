@@ -1,8 +1,8 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2026/dev/Arch Linux) (preloaded format=xelatex 2025.12.16)  28 DEC 2025 22:53
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2026/dev/Arch Linux) (preloaded format=xelatex 2025.12.16)  29 DEC 2025 15:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**./main.tex --shell-escape
+**main.tex --shell-escape
 (./main.tex
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -723,18 +723,117 @@ Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 \tcb@temp=\box85
 \tcb@temp=\box86
 )
+(/usr/share/texmf-dist/tex/latex/minted/minted.sty
+Package: minted 2025/03/06 v3.6.0 Yet another Pygments shim for LaTeX
+
+(/usr/share/texmf-dist/tex/generic/catchfile/catchfile.sty
+Package: catchfile 2019/12/09 v1.8 Catch the contents of a file (HO)
+
+(/usr/share/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+))
+(/usr/share/texmf-dist/tex/latex/fvextra/fvextra.sty
+Package: fvextra 2025/03/04 v1.12.0 fvextra - extensions and patches for fancyv
+rb
+
+(/usr/share/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
+Package: fancyvrb 2024/01/20 4.5c verbatim text (tvz,hv)
+\FV@CodeLineNo=\count351
+\FV@InFile=\read4
+\FV@TabBox=\box87
+\c@FancyVerbLine=\count352
+\FV@StepNumber=\count353
+\FV@OutFile=\write4
+)
+(/usr/share/texmf-dist/tex/latex/upquote/upquote.sty
+Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
+tim
+
+(/usr/share/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+))
+(/usr/share/texmf-dist/tex/latex/lineno/lineno.sty
+Package: lineno 2025/01/29 line numbers on paragraphs v5.4
+\linenopenalty=\count354
+\output=\toks42
+\linenoprevgraf=\count355
+\linenumbersep=\dimen307
+\linenumberwidth=\dimen308
+\c@linenumber=\count356
+\c@pagewiselinenumber=\count357
+\c@LN@truepage=\count358
+\c@internallinenumber=\count359
+\c@internallinenumbers=\count360
+\quotelinenumbersep=\dimen309
+\bframerule=\dimen310
+\bframesep=\dimen311
+\bframebox=\box88
+LaTeX Info: Redefining \\ on input line 3187.
+)
+\c@FancyVerbWriteLine=\count361
+\c@FancyVerbBufferLine=\count362
+\c@FV@TrueTabGroupLevel=\count363
+\c@FV@TrueTabCounter=\count364
+\FV@TabBox@Group=\box89
+\FV@bgcolorstructbox=\box90
+\FV@TmpLength=\skip72
+\c@FV@HighlightLinesStart=\count365
+\c@FV@HighlightLinesStop=\count366
+\FV@LoopCount=\count367
+\FV@NCharsBox=\box91
+\FV@BreakIndent=\dimen312
+\FV@BreakIndentNChars=\count368
+\FV@BreakSymbolSepLeft=\dimen313
+\FV@BreakSymbolSepLeftNChars=\count369
+\FV@BreakSymbolSepRight=\dimen314
+\FV@BreakSymbolSepRightNChars=\count370
+\FV@BreakSymbolIndentLeft=\dimen315
+\FV@BreakSymbolIndentLeftNChars=\count371
+\FV@BreakSymbolIndentRight=\dimen316
+\FV@BreakSymbolIndentRightNChars=\count372
+\c@FancyVerbLineBreakLast=\count373
+\FV@LineBox=\box92
+\FV@LineIndentBox=\box93
+\c@FV@BreakBufferDepth=\count374
+\FV@LineWidth=\dimen317
+)
+(/usr/share/texmf-dist/tex/latex/latex2pydata/latex2pydata.sty
+Package: latex2pydata 2025/03/03 v0.5.0 latex2pydata - write data to file in Py
+thon literal format
+)
+(/usr/share/texmf-dist/tex/latex/pgfopts/pgfopts.sty
+Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
+\pgfopts@list@add@a@toks=\toks43
+\pgfopts@list@add@b@toks=\toks44
+)
+(/usr/share/texmf-dist/tex/latex/tools/shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+)
+(/usr/share/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count375
+\float@exts=\toks45
+\float@box=\box94
+\@float@everytoks=\toks46
+\@floatcapt=\box95
+)
+\c@minted@FancyVerbLineTemp=\count376
+\@float@every@listing=\toks47
+\c@listing=\count377
+)
 (/usr/share/texmf-dist/tex/latex/pgfplots/pgfplots.sty
 (/usr/share/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
 Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
 
 (/usr/share/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex
 (/usr/share/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
-\t@pgfplots@toka=\toks42
-\t@pgfplots@tokb=\toks43
-\t@pgfplots@tokc=\toks44
-\pgfplots@tmpa=\dimen307
-\c@pgfplots@coordindex=\count351
-\c@pgfplots@scanlineindex=\count352
+\t@pgfplots@toka=\toks48
+\t@pgfplots@tokb=\toks49
+\t@pgfplots@tokc=\toks50
+\pgfplots@tmpa=\dimen318
+\c@pgfplots@coordindex=\count378
+\c@pgfplots@scanlineindex=\count379
 
 (/usr/share/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code.tex))
 (/usr/share/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.tex)
@@ -742,9 +841,9 @@ Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
 oader.code.tex
 (/usr/share/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex)
 Package pgfplots: loading complementary utilities for your pgf version...
-\t@pgf@toka=\toks45
-\t@pgf@tokb=\toks46
-\t@pgf@tokc=\toks47
+\t@pgf@toka=\toks51
+\t@pgf@tokb=\toks52
+\t@pgf@tokc=\toks53
 
 (/usr/share/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_p
 gfutil-common-lists.tex))
@@ -755,14 +854,14 @@ gfutil-common-lists.tex))
 ext.code.tex)
 (/usr/share/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray.code.te
 x
-\c@pgfplotsarray@tmp=\count353
+\c@pgfplotsarray@tmp=\count380
 )
 (/usr/share/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatrix.code.t
 ex)
 (/usr/share/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshared.code.t
 ex
-\c@pgfplotstable@counta=\count354
-\t@pgfplotstable@a=\toks48
+\c@pgfplotstable@counta=\count381
+\t@pgfplotstable@a=\toks54
 )
 (/usr/share/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque.code.te
 x) (/usr/share/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.tex
@@ -770,13 +869,13 @@ x) (/usr/share/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.tex
 (/usr/share/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code.tex)
 (/usr/share/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.surfshading
 .code.tex
-\c@pgfplotslibrarysurf@no=\count355
+\c@pgfplotslibrarysurf@no=\count382
 
 (/usr/share/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.
 pgfsys-xetex.def
 (/usr/share/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.
 pgfsys-dvipdfmx.def
-\c@pgfplotslibrarysurf@streamlen=\count356
+\c@pgfplotslibrarysurf@streamlen=\count383
 ))))
 (/usr/share/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.tex
 (/usr/share/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex))
@@ -793,16 +892,16 @@ pgfsys-dvipdfmx.def
 (/usr/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrary
 decorations.code.tex
 (/usr/share/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.code.tex
-\pgfdecoratedcompleteddistance=\dimen308
-\pgfdecoratedremainingdistance=\dimen309
-\pgfdecoratedinputsegmentcompleteddistance=\dimen310
-\pgfdecoratedinputsegmentremainingdistance=\dimen311
-\pgf@decorate@distancetomove=\dimen312
-\pgf@decorate@repeatstate=\count357
-\pgfdecorationsegmentamplitude=\dimen313
-\pgfdecorationsegmentlength=\dimen314
+\pgfdecoratedcompleteddistance=\dimen319
+\pgfdecoratedremainingdistance=\dimen320
+\pgfdecoratedinputsegmentcompleteddistance=\dimen321
+\pgfdecoratedinputsegmentremainingdistance=\dimen322
+\pgf@decorate@distancetomove=\dimen323
+\pgf@decorate@repeatstate=\count384
+\pgfdecorationsegmentamplitude=\dimen324
+\pgfdecorationsegmentlength=\dimen325
 )
-\tikz@lib@dec@box=\box87
+\tikz@lib@dec@box=\box96
 )
 (/usr/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrary
 decorations.pathmorphing.code.tex
@@ -814,13 +913,13 @@ decorations.pathreplacing.code.tex
 ons.pathreplacing.code.tex))
 (/usr/share/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.contourlua
 .code.tex)
-\pgfplots@numplots=\count358
-\pgfplots@xmin@reg=\dimen315
-\pgfplots@xmax@reg=\dimen316
-\pgfplots@ymin@reg=\dimen317
-\pgfplots@ymax@reg=\dimen318
-\pgfplots@zmin@reg=\dimen319
-\pgfplots@zmax@reg=\dimen320
+\pgfplots@numplots=\count385
+\pgfplots@xmin@reg=\dimen326
+\pgfplots@xmax@reg=\dimen327
+\pgfplots@ymin@reg=\dimen328
+\pgfplots@ymax@reg=\dimen329
+\pgfplots@zmin@reg=\dimen330
+\pgfplots@zmax@reg=\dimen331
 )
 (/usr/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrary
 plotmarks.code.tex
@@ -828,7 +927,32 @@ File: tikzlibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
 
 (/usr/share/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.code.tex
 File: pgflibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))) (/usr/share/texmf-dist/tex/latex/polyglossia/gloss-farsi.ldf
+))) (/usr/share/texmf-dist/tex/latex/tcolorbox/tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.4.1'
+(/usr/share/texmf-dist/tex/latex/tikzfill/tikzfill.image.sty
+Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
+
+(/usr/share/texmf-dist/tex/latex/tikzfill/tikzfill-common.sty
+Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+)
+(/usr/share/texmf-dist/tex/latex/tikzfill/tikzlibraryfill.image.code.tex
+File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
+\l__tikzfill_img_box=\box97
+))
+(/usr/share/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.4.1'
+)) (/usr/share/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.4.1'
+(/usr/share/texmf-dist/tex/latex/pdfcol/pdfcol.sty
+Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
+Package pdfcol Info: Interface disabled because of missing PDF mode of pdfTeX.
+)
+Package pdfcol Info: pdfTeX's color stacks are not available.
+\tcb@testbox=\box98
+\tcb@totalupperbox=\box99
+\tcb@totallowerbox=\box100
+)
+(/usr/share/texmf-dist/tex/latex/polyglossia/gloss-farsi.ldf
 File: gloss-farsi.ldf polyglossia: module for Farsi
 
 (/usr/share/texmf-dist/tex/latex/polyglossia/gloss-persian.ldf
@@ -867,19 +991,19 @@ setting in plain TeX and LaTeX
 ****************************************************
 (/usr/share/texmf-dist/tex/xelatex/bidi/biditools.sty
 Package: biditools 2025/02/02 v2.7 Programming tools for bidi package
-\@bidi@envbody=\toks49
-\@bidi@emptytoks=\toks50
-\bidi@poscount=\count359
-\bidi@tempcountb=\count360
-\bidi@temptoksa=\toks51
-\bidi@temptoksb=\toks52
-\bidi@dummies=\count361
-\bidi@are@these@correct=\toks53
-\bidi@toks@lista=\toks54
-\bidi@toks@listb=\toks55
-\bidi@stack@length=\count362
-\bidi@empty@stack=\toks56
-\bidi@looprepeat@depth=\count363
+\@bidi@envbody=\toks55
+\@bidi@emptytoks=\toks56
+\bidi@poscount=\count386
+\bidi@tempcountb=\count387
+\bidi@temptoksa=\toks57
+\bidi@temptoksb=\toks58
+\bidi@dummies=\count388
+\bidi@are@these@correct=\toks59
+\bidi@toks@lista=\toks60
+\bidi@toks@listb=\toks61
+\bidi@stack@length=\count389
+\bidi@empty@stack=\toks62
+\bidi@looprepeat@depth=\count390
 )
 (/usr/share/texmf-dist/tex/latex/zref/zref-abspage.sty
 Package: zref-abspage 2023-09-14 v2.35 Module abspage for zref (HO)
@@ -887,9 +1011,6 @@ Package: zref-abspage 2023-09-14 v2.35 Module abspage for zref (HO)
 (/usr/share/texmf-dist/tex/latex/zref/zref-base.sty
 Package: zref-base 2023-09-14 v2.35 Module base for zref (HO)
 
-(/usr/share/texmf-dist/tex/generic/etexcmds/etexcmds.sty
-Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
-)
 (/usr/share/texmf-dist/tex/latex/auxhook/auxhook.sty
 Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
 )
@@ -897,28 +1018,28 @@ Package zref Info: New property list: main on input line 767.
 Package zref Info: New property: default on input line 768.
 Package zref Info: New property: page on input line 769.
 )
-\c@abspage=\count364
+\c@abspage=\count391
 Package zref Info: New property: abspage on input line 67.
 )
 \@bidi@copyins@=\insert252
-\bidi@typesethour=\count365
-\bidi@typesetminute=\count366
+\bidi@typesethour=\count392
+\bidi@typesetminute=\count393
 
 (/usr/share/texmf-dist/tex/xelatex/bidi/latex-xetex-bidi.def
 File: latex-xetex-bidi.def 2025/01/03 v1.5.2 bidi adaptations for `latex.ltx' f
 or XeTeX engine
-\bidi@n@everypar=\toks57
+\bidi@n@everypar=\toks63
 LaTeX Info: Redefining \centerline on input line 316.
 LaTeX Info: Redefining \leftline on input line 325.
 LaTeX Info: Redefining \rightline on input line 326.
 LaTeX Info: Redefining \underline on input line 334.
-\bidi@column@check@number=\count367
+\bidi@column@check@number=\count394
 
 (/usr/share/texmf-dist/tex/xelatex/bidi/footnote-xetex-bidi.def
 File: footnote-xetex-bidi.def 2024/12/14 v1.3 bidi footnote macros for XeTeX en
 gine
-\c@footdir@label=\count368
-\footdir@toks=\toks58
+\c@footdir@label=\count395
+\footdir@toks=\toks64
 )
 (/usr/share/texmf-dist/tex/xelatex/bidi/amstext-xetex-bidi.def
 File: amstext-xetex-bidi.def 2016/09/12 v0.2 bidi adaptations for amstext packa
@@ -957,7 +1078,11 @@ Package bidi Warning: Oops! patching `\f@nch@hfbox@fit' failed.
 
 Package bidi Warning: Oops! patching `\f@nch@hfbox@fit' failed.
 
-) (/usr/share/texmf-dist/tex/xelatex/bidi/geometry-xetex-bidi.def
+) (/usr/share/texmf-dist/tex/xelatex/bidi/float-xetex-bidi.def
+File: float-xetex-bidi.def 2013/04/04 v0.2 bidi adaptations for float package f
+or XeTeX engine
+)
+(/usr/share/texmf-dist/tex/xelatex/bidi/geometry-xetex-bidi.def
 File: geometry-xetex-bidi.def 2017/01/14 v0.2 bidi adaptations for geometry pac
 kage for XeTeX engine
 )
@@ -968,6 +1093,10 @@ kage for XeTeX engine
 (/usr/share/texmf-dist/tex/xelatex/bidi/hyperref-xetex-bidi.def
 File: hyperref-xetex-bidi.def 2025/01/05 v1.4 bidi adaptations for hyperref pac
 kage for XeTeX engine
+)
+(/usr/share/texmf-dist/tex/xelatex/bidi/lineno-xetex-bidi.def
+File: lineno-xetex-bidi.def 2024/12/07 v0.3 bidi adaptations for lineno package
+ for XeTeX engine
 )
 (/usr/share/texmf-dist/tex/xelatex/bidi/pgfsys-xetex-bidi.def
 File: pgfsys-xetex-bidi.def 2025/01/05 v0.1 bidi adaptations for pgfsys package
@@ -995,7 +1124,7 @@ LaTeX Info: Redefining \bidicolor on input line 91.
 File: pgfcorescopes.code-xetex-bidi.def 2015/11/14 v0.1 bidi adaptations for pg
 f package for XeTeX engine
 ))
-\bidi@digits=\count369
+\bidi@digits=\count396
 \bidi@digits@charclass=\XeTeXcharclass1
 \bidi@sepmark@charclass=\XeTeXcharclass2
 )
@@ -1008,69 +1137,69 @@ Package: farsical 2019/12/12 v0.2 Farsi (jalali) calendar
 
 (/usr/share/texmf-dist/tex/latex/tools/calc.sty
 Package: calc 2023/07/08 v4.3 Infix arithmetic (KKT,FJ)
-\calc@Acount=\count370
-\calc@Bcount=\count371
-\calc@Adimen=\dimen321
-\calc@Bdimen=\dimen322
-\calc@Askip=\skip72
-\calc@Bskip=\skip73
+\calc@Acount=\count397
+\calc@Bcount=\count398
+\calc@Adimen=\dimen332
+\calc@Bdimen=\dimen333
+\calc@Askip=\skip73
+\calc@Bskip=\skip74
 LaTeX Info: Redefining \setlength on input line 80.
 LaTeX Info: Redefining \addtolength on input line 81.
-\calc@Ccount=\count372
-\calc@Cskip=\skip74
+\calc@Ccount=\count399
+\calc@Cskip=\skip75
 )
-\JALALI@i=\count373
-\JALALI@y=\count374
-\JALALI@m=\count375
-\JALALI@d=\count376
-\JALALI@latini=\count377
-\JALALI@farsii=\count378
-\JALALI@latinii=\count379
-\JALALI@farsiii=\count380
-\JALALI@latiniii=\count381
-\JALALI@farsiiii=\count382
-\JALALI@latiniv=\count383
-\JALALI@farsiiv=\count384
-\JALALI@latinv=\count385
-\JALALI@farsiv=\count386
-\JALALI@latinvi=\count387
-\JALALI@farsivi=\count388
-\JALALI@latinvii=\count389
-\JALALI@farsivii=\count390
-\JALALI@latinviii=\count391
-\JALALI@farsiviii=\count392
-\JALALI@latinix=\count393
-\JALALI@farsiix=\count394
-\JALALI@latinx=\count395
-\JALALI@farsix=\count396
-\JALALI@latinxi=\count397
-\JALALI@farsixi=\count398
-\JALALI@latinxii=\count399
-\JALALI@farsixii=\count400
-\JALALI@farsixiii=\count401
-\JALALI@temp=\count402
-\JALALI@temptwo=\count403
-\JALALI@tempthree=\count404
-\JALALI@yModHundred=\count405
-\JALALI@thirtytwo=\count406
-\JALALI@dn=\count407
-\JALALI@sn=\count408
-\JALALI@mminusone=\count409
+\JALALI@i=\count400
+\JALALI@y=\count401
+\JALALI@m=\count402
+\JALALI@d=\count403
+\JALALI@latini=\count404
+\JALALI@farsii=\count405
+\JALALI@latinii=\count406
+\JALALI@farsiii=\count407
+\JALALI@latiniii=\count408
+\JALALI@farsiiii=\count409
+\JALALI@latiniv=\count410
+\JALALI@farsiiv=\count411
+\JALALI@latinv=\count412
+\JALALI@farsiv=\count413
+\JALALI@latinvi=\count414
+\JALALI@farsivi=\count415
+\JALALI@latinvii=\count416
+\JALALI@farsivii=\count417
+\JALALI@latinviii=\count418
+\JALALI@farsiviii=\count419
+\JALALI@latinix=\count420
+\JALALI@farsiix=\count421
+\JALALI@latinx=\count422
+\JALALI@farsix=\count423
+\JALALI@latinxi=\count424
+\JALALI@farsixi=\count425
+\JALALI@latinxii=\count426
+\JALALI@farsixii=\count427
+\JALALI@farsixiii=\count428
+\JALALI@temp=\count429
+\JALALI@temptwo=\count430
+\JALALI@tempthree=\count431
+\JALALI@yModHundred=\count432
+\JALALI@thirtytwo=\count433
+\JALALI@dn=\count434
+\JALALI@sn=\count435
+\JALALI@mminusone=\count436
 )
 (/usr/share/texmf-dist/tex/latex/polyglossia/hijrical.sty
 Package: hijrical 2010/07/12 v0.2 Islamic calendar
 
 (/usr/share/texmf-dist/tex/latex/polyglossia/cal-util.def
-\c@tmpA=\count410
-\c@tmpB=\count411
-\c@tmpC=\count412
-\c@tmpD=\count413
-\c@tmpE=\count414
-\c@tmpF=\count415
+\c@tmpA=\count437
+\c@tmpB=\count438
+\c@tmpC=\count439
+\c@tmpD=\count440
+\c@tmpE=\count441
+\c@tmpF=\count442
 )
-\c@Hijriday=\count416
-\c@Hijrimonth=\count417
-\c@Hijriyear=\count418
+\c@Hijriday=\count443
+\c@Hijrimonth=\count444
+\c@Hijriyear=\count445
 )))
 
 Package polyglossia Info: Default language is persian
@@ -1142,11 +1271,15 @@ Package fontspec Info:
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
 (fontspec)             <->"[fonts/Peyda-Regular.ttf]/OT:language=dflt;"
 
-Package hyperref Info: Option `colorlinks' set `true' on input line 96.
+Package hyperref Info: Option `colorlinks' set `true' on input line 103.
 )
 (/usr/share/texmf-dist/tex/xelatex/bidi/report-xetex-bidi.def
 File: report-xetex-bidi.def 2025/02/02 v0.9 bidi adaptations for standard repor
 t class for XeTeX engine
+)
+(/usr/share/texmf-dist/tex/xelatex/bidi/float-xetex-bidi.def
+File: float-xetex-bidi.def 2013/04/04 v0.2 bidi adaptations for float package f
+or XeTeX engine
 )
 
 Package fontspec Info: 
@@ -1972,10 +2105,11 @@ Package translations Info: loading dictionary `translations-basic-dictionary' f
 or `english'. on input line 6.
 Package hyperref Info: Link coloring ON on input line 6.
  (./main.out) (./main.out)
-\@outlinefile=\write4
-\openout4 = `main.out'.
+\@outlinefile=\write5
+\openout5 = `main.out'.
 
 Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
 
 Package pgfplots notification 'compat/show suggested version=true': document ha
@@ -2010,8 +2144,6 @@ Package microtype Info: Character `\AE ' is missing
 Package microtype Info: Character `\AE ' is missing
 (microtype)             in font `\TU/Peyda-Regular.ttf(2)/m/n/10'.
 (microtype)             Ignoring protrusion settings for this character.
-Missing character: There is no ‏ (U+200F) in font [fonts/Peyda-Regular.ttf]/OT:
-script=arab;language=dflt;mapping=tex-text;!
 
 
 [1
@@ -2045,15 +2177,17 @@ LaTeX Font Info:    External font `cmex10' loaded for size
  (/usr/share/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
-))
-\tf@toc=\write5
-\openout5 = `main.toc'.
-
-
+)
 
 [1
 
-] (./sections/01-introduction.tex
+])
+\tf@toc=\write6
+\openout6 = `main.toc'.
+
+
+
+[2] (./sections/01-introduction.tex
 فصل \LRE {۱}.
 Package microtype Info: Character `\AE ' is missing
 (microtype)             in font `\TU/Peyda-Regular.ttf(2)/m/n/20.74'.
@@ -2122,7 +2256,7 @@ Package microtype Info: Character `\AE ' is missing
 Package microtype Info: Character `\AE ' is missing
 (microtype)             in font `\TU/Peyda-Regular.ttf(2)/m/n/14.4'.
 (microtype)             Ignoring protrusion settings for this character.
-[2
+[3
 
 
 ]
@@ -2146,9 +2280,9 @@ Overfull \hbox (10.10962pt too wide) in paragraph at lines 64--67
 باره محدودیت عمق درخت، این محدودیت اضافه شد و اطمینان[]
  []
 
-) (./sections/02-method.tex
+) (./sections/02-theory.tex
 
-[3]
+[4]
 فصل \LRE {۲}.
 
 Overfull \hbox (3.52129pt too wide) in paragraph at lines 6--13
@@ -2168,7 +2302,7 @@ Package microtype Info: Character `\AE ' is missing
 (microtype)             Ignoring protrusion settings for this character.
 
 
-[4
+[5
 
 ]
 Overfull \hbox (4.83774pt too wide) in paragraph at lines 31--35
@@ -2185,25 +2319,158 @@ egular.ttf(0)/m/n/10.95 crossover[] []\TU/Peyda-Regular.ttf(2)/b/n/10.95 در ک
 
 
 
-[5]) (./sections/03-experiments.tex
+[6]) (./sections/03-method.tex
 
-[6]
+[7]
 فصل \LRE {۳}.
-) (./sections/04-results.tex
 
-[7
+Overfull \hbox (10.65346pt too wide) in paragraph at lines 17--19
+[][][]\TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n/10.95 BinaryOp[][]\TU/Pe
+yda-Regular.ttf(2)/b/n/10.95 : یک عملگر دوتایی است و تابع [][]\TU/JetBrainsMono
+NerdFontMono-Regular.ttf(0)/m/n/10.95 evaluate[] []\TU/Peyda-Regular.ttf(2)/b/n
+/10.95 آن خروجی تابع مربوط به عملگر با ورودی بچه‌های[]
+ []
 
-]
-فصل \LRE {۴}.
-) (./sections/05-conclusion.tex
+\pydata@fh@_FAD58DE7366495DB4650CFEFAC2FCD61.data.minted=\write7
+\openout7 = `_FAD58DE7366495DB4650CFEFAC2FCD61.data.minted'.
+
+runsystem(latexminted config  --timestamp 20251229154341 FAD58DE7366495DB4650CF
+EFAC2FCD61)...executed safely (allowed).
+
+(./_FAD58DE7366495DB4650CFEFAC2FCD61.config.minted)
+runsystem(latexminted cleanconfig  --timestamp 20251229154341 FAD58DE7366495DB4
+650CFEFAC2FCD61)...executed safely (allowed).
+
+
+(./_minted/friendly.style.minted)
+(./_minted/32E5DB70E467FB1A4F609132FA82A188.highlight.minted
+Package microtype Info: Character `\AE ' is missing
+(microtype)             in font `\TU/Peyda-Regular.ttf(0)/m/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+
+
+LaTeX Font Warning: Font shape `TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/b/n
+' undefined
+(Font)              using `TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n' ins
+tead on input line 2.
+
+
 
 [8
 
 ]
-فصل \LRE {۵}.
+
+[9]
+
+LaTeX Font Warning: Font shape `TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/i
+t' undefined
+(Font)              using `TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n' ins
+tead on input line 92.
+
 )
 
-[9
+[10] (./_minted/D843FEC891526551CAEF234241C494A8.highlight.minted
+Package microtype Info: Character `\AE ' is missing
+(microtype)             in font `\TU/Peyda-Regular.ttf(0)/m/n/5'.
+(microtype)             Ignoring protrusion settings for this character.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line 8.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 8.
+Package microtype Info: Character `\AE ' is missing
+(microtype)             in font `\TU/Peyda-Regular.ttf(0)/b/n/9'.
+(microtype)             Ignoring protrusion settings for this character.
+
+
+[11])
+Overfull \hbox (11.41219pt too wide) in paragraph at lines 243--245
+[][][]\TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n/10.95 tree_mse[] []\TU/P
+eyda-Regular.ttf(2)/b/n/10.95 برای محاسبه پیش‌بینی‌های درخت برای [][]\TU/JetBra
+insMonoNerdFontMono-Regular.ttf(0)/m/n/10.95 x[] []\TU/Peyda-Regular.ttf(2)/b/n
+/10.95 های مختلف و سپس محاسبه [][]\TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/
+m/n/10.95 MSE[] []\TU/Peyda-Regular.ttf(2)/b/n/10.95 برای آن پیش‌بینی‌ها. []
+ []
+
+(./_minted/35525973FD237AB2B0FDEF7F5A68DAFA.highlight.minted
+
+[12]) (./_minted/04FECA430FCB2CC9820514409B7E9D91.highlight.minted)
+Overfull \hbox (5.16745pt too wide) in paragraph at lines 317--321
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 برای انتخاب یک فرد برای ایجاد تغییر و رفتن
+ به نسل بعد از دو روش [][]\TU/JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n/10.9
+5 tournament selection[] []\TU/Peyda-Regular.ttf(2)/b/n/10.95 (پیش‌فرض)[]
+ []
+
+
+
+[13] (./_minted/8F23289F8C3C08BA888A0E7B7765FEDF.highlight.minted)
+
+[14]
+Overfull \hbox (16.09067pt too wide) in paragraph at lines 390--398
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 نود مورد نظر را پیدا می‌کند. تابع [][]\TU/
+JetBrainsMonoNerdFontMono-Regular.ttf(0)/m/n/10.95 random_subtree_path[] []\TU/
+Peyda-Regular.ttf(2)/b/n/10.95 نیز با استفاده از [][]\TU/JetBrainsMonoNerdFontM
+ono-Regular.ttf(0)/m/n/10.95 iter_nodes_with_paths[][]
+ []
+
+(./_minted/A2C4641095162966EEC4739F9DCBA7B2.highlight.minted
+
+[15]
+
+[16]) (./_minted/43F570A12AB35AA7A439FC3CDF7216F5.highlight.minted
+
+[17]
+
+[18]
+
+[19]) (./_minted/5A236DB5E5579C999DF05A0039EB5B3B.highlight.minted
+
+[20])
+Overfull \hbox (27.91428pt too wide) in paragraph at lines 720--725
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 این فایل با کمک یک تابع [][]\TU/JetBrainsM
+onoNerdFontMono-Regular.ttf(0)/m/n/10.95 simplify[] []\TU/Peyda-Regular.ttf(2)/
+b/n/10.95 که تا وقتی دیگر تغییری ایجاد نشود ساده‌سازی را با تابع [][]\TU/JetBra
+insMonoNerdFontMono-Regular.ttf(0)/m/n/10.95 simplify_once[][]
+ []
+
+(./_minted/B8D0B83BB4870B6517EB47314352AC85.highlight.minted
+
+[21]
+
+[22])
+
+[23] (./_minted/0D2A80CD6F6B7CFE1C793C77BB050D71.highlight.minted
+
+[24]
+
+[25])
+
+[26] (./_minted/175DF192809863ECB4BD911F06F42BF7.highlight.minted
+
+[27])) (./sections/04-experiments.tex
+
+[28]
+فصل \LRE {۴}.
+)
+Overfull \hbox (7.62755pt too wide) in paragraph at lines 9--16
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 حذف یک عملگر اگر آن عملگر جزو عملگرهای مور
+د استفاده در تابع جواب باشد موجب کاهش کارایی می‌شود[]
+ []
+
+
+Overfull \hbox (6.42311pt too wide) in paragraph at lines 9--16
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 و اگر جزو آن‌ها نباشد از لحاظ تئوری باید م
+وجب بهبود عملکرد شود چون انتخاب‌ها را کمتر کرده و باعث می‌شود[]
+ []
+
+
+Overfull \hbox (0.64876pt too wide) in paragraph at lines 9--16
+[]\TU/Peyda-Regular.ttf(2)/b/n/10.95 زودتر به سمت جواب درست همگرا شویم البته با
+ز به دلیل رندوم بودن الگوریتم ممکن است این نتیجه همیشه[]
+ []
+
+
+
+[29
 
 ] (./main.aux)
  ***********
@@ -2215,15 +2482,15 @@ L3 programming layer <2025-01-18>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: AA4A40E4CA424DD21F170A2F5C71C849;3399.
+(rerunfilecheck)             Checksum: 4F92610C1B92C9B8C25D9F407C63B630;5311.
  ) 
 Here is how much of TeX's memory you used:
- 44908 strings out of 475836
- 1121400 string characters out of 5775613
- 1615447 words of memory out of 5000000
- 67163 multiletter control sequences out of 15000+600000
- 562192 words of font info for 78 fonts, out of 8000000 for 9000
+ 50666 strings out of 475836
+ 1287599 string characters out of 5775613
+ 1930773 words of memory out of 5000000
+ 72802 multiletter control sequences out of 15000+600000
+ 563136 words of font info for 85 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 103i,11n,104p,1251b,1080s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 103i,11n,104p,1249b,1987s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (10 pages).
+Output written on main.pdf (30 pages).

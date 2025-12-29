@@ -1,0 +1,116 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{\PYGZus{}\PYGZus{}future\PYGZus{}\PYGZus{}}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{annotations}
+
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{dataclasses}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{replace}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{random}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{typing}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{List}\PYG{p}{,} \PYG{n}{Optional}\PYG{p}{,} \PYG{n}{Tuple}
+
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{src}\PYG{n+nn}{.}\PYG{n+nn}{trees}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{BinaryOp}\PYG{p}{,} \PYG{n}{Node}\PYG{p}{,} \PYG{n}{UnaryOp}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{src}\PYG{n+nn}{.}\PYG{n+nn}{trees}\PYG{n+nn}{.}\PYG{n+nn}{generator}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{GenerationConfig}\PYG{p}{,} \PYG{n}{generate\PYGZus{}random\PYGZus{}tree}
+
+\PYG{n}{Path} \PYG{o}{=} \PYG{n}{Tuple}\PYG{p}{[}\PYG{n+nb}{str}\PYG{p}{,} \PYG{o}{.}\PYG{o}{.}\PYG{o}{.}\PYG{p}{]}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{iter\PYGZus{}nodes\PYGZus{}with\PYGZus{}paths}\PYG{p}{(}\PYG{n}{node}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{,} \PYG{n}{path}\PYG{p}{:} \PYG{n}{Path} \PYG{o}{=} \PYG{p}{(}\PYG{p}{)}\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{List}\PYG{p}{[}\PYG{n}{Tuple}\PYG{p}{[}\PYG{n}{Node}\PYG{p}{,} \PYG{n}{Path}\PYG{p}{]}\PYG{p}{]}\PYG{p}{:}
+    \PYG{n}{nodes}\PYG{p}{:} \PYG{n}{List}\PYG{p}{[}\PYG{n}{Tuple}\PYG{p}{[}\PYG{n}{Node}\PYG{p}{,} \PYG{n}{Path}\PYG{p}{]}\PYG{p}{]} \PYG{o}{=} \PYG{p}{[}\PYG{p}{(}\PYG{n}{node}\PYG{p}{,} \PYG{n}{path}\PYG{p}{)}\PYG{p}{]}
+    \PYG{k}{if} \PYG{n+nb}{isinstance}\PYG{p}{(}\PYG{n}{node}\PYG{p}{,} \PYG{n}{UnaryOp}\PYG{p}{)}\PYG{p}{:}
+        \PYG{n}{nodes}\PYG{o}{.}\PYG{n}{extend}\PYG{p}{(}\PYG{n}{iter\PYGZus{}nodes\PYGZus{}with\PYGZus{}paths}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{child}\PYG{p}{,} \PYG{n}{path} \PYG{o}{+} \PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{child}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,}\PYG{p}{)}\PYG{p}{)}\PYG{p}{)}
+    \PYG{k}{elif} \PYG{n+nb}{isinstance}\PYG{p}{(}\PYG{n}{node}\PYG{p}{,} \PYG{n}{BinaryOp}\PYG{p}{)}\PYG{p}{:}
+        \PYG{n}{nodes}\PYG{o}{.}\PYG{n}{extend}\PYG{p}{(}\PYG{n}{iter\PYGZus{}nodes\PYGZus{}with\PYGZus{}paths}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{left}\PYG{p}{,} \PYG{n}{path} \PYG{o}{+} \PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{left}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,}\PYG{p}{)}\PYG{p}{)}\PYG{p}{)}
+        \PYG{n}{nodes}\PYG{o}{.}\PYG{n}{extend}\PYG{p}{(}\PYG{n}{iter\PYGZus{}nodes\PYGZus{}with\PYGZus{}paths}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{right}\PYG{p}{,} \PYG{n}{path} \PYG{o}{+} \PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{right}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,}\PYG{p}{)}\PYG{p}{)}\PYG{p}{)}
+    \PYG{k}{return} \PYG{n}{nodes}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{random\PYGZus{}subtree\PYGZus{}path}\PYG{p}{(}\PYG{n}{node}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{:} \PYG{n}{random}\PYG{o}{.}\PYG{n}{Random}\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{Path}\PYG{p}{:}
+    \PYG{n}{paths} \PYG{o}{=} \PYG{p}{[}\PYG{n}{path} \PYG{k}{for} \PYG{n}{\PYGZus{}}\PYG{p}{,} \PYG{n}{path} \PYG{o+ow}{in} \PYG{n}{iter\PYGZus{}nodes\PYGZus{}with\PYGZus{}paths}\PYG{p}{(}\PYG{n}{node}\PYG{p}{)}\PYG{p}{]}
+    \PYG{k}{return} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{choice}\PYG{p}{(}\PYG{n}{paths}\PYG{p}{)}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{get\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{node}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{,} \PYG{n}{path}\PYG{p}{:} \PYG{n}{Path}\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{Node}\PYG{p}{:}
+    \PYG{k}{if} \PYG{o+ow}{not} \PYG{n}{path}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{node}
+    \PYG{n}{head}\PYG{p}{,} \PYG{o}{*}\PYG{n}{rest} \PYG{o}{=} \PYG{n}{path}
+    \PYG{n}{tail} \PYG{o}{=} \PYG{n+nb}{tuple}\PYG{p}{(}\PYG{n}{rest}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n+nb}{isinstance}\PYG{p}{(}\PYG{n}{node}\PYG{p}{,} \PYG{n}{UnaryOp}\PYG{p}{)} \PYG{o+ow}{and} \PYG{n}{head} \PYG{o}{==} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{child}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{get\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{child}\PYG{p}{,} \PYG{n}{tail}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n+nb}{isinstance}\PYG{p}{(}\PYG{n}{node}\PYG{p}{,} \PYG{n}{BinaryOp}\PYG{p}{)}\PYG{p}{:}
+        \PYG{k}{if} \PYG{n}{head} \PYG{o}{==} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{left}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:}
+            \PYG{k}{return} \PYG{n}{get\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{left}\PYG{p}{,} \PYG{n}{tail}\PYG{p}{)}
+        \PYG{k}{if} \PYG{n}{head} \PYG{o}{==} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{right}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:}
+            \PYG{k}{return} \PYG{n}{get\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{right}\PYG{p}{,} \PYG{n}{tail}\PYG{p}{)}
+    \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{Invalid path }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{path}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ for node }\PYG{l+s+si}{\PYGZob{}}\PYG{n+nb}{type}\PYG{p}{(}\PYG{n}{node}\PYG{p}{)}\PYG{o}{.}\PYG{n+nv+vm}{\PYGZus{}\PYGZus{}name\PYGZus{}\PYGZus{}}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{replace\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{node}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{,} \PYG{n}{path}\PYG{p}{:} \PYG{n}{Path}\PYG{p}{,} \PYG{n}{new\PYGZus{}subtree}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{Node}\PYG{p}{:}
+    \PYG{k}{if} \PYG{o+ow}{not} \PYG{n}{path}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{new\PYGZus{}subtree}
+    \PYG{n}{head}\PYG{p}{,} \PYG{o}{*}\PYG{n}{rest} \PYG{o}{=} \PYG{n}{path}
+    \PYG{n}{tail} \PYG{o}{=} \PYG{n+nb}{tuple}\PYG{p}{(}\PYG{n}{rest}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n+nb}{isinstance}\PYG{p}{(}\PYG{n}{node}\PYG{p}{,} \PYG{n}{UnaryOp}\PYG{p}{)} \PYG{o+ow}{and} \PYG{n}{head} \PYG{o}{==} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{child}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{UnaryOp}\PYG{p}{(}\PYG{n}{op}\PYG{o}{=}\PYG{n}{node}\PYG{o}{.}\PYG{n}{op}\PYG{p}{,} \PYG{n}{child}\PYG{o}{=}\PYG{n}{replace\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{child}\PYG{p}{,} \PYG{n}{tail}\PYG{p}{,} \PYG{n}{new\PYGZus{}subtree}\PYG{p}{)}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n+nb}{isinstance}\PYG{p}{(}\PYG{n}{node}\PYG{p}{,} \PYG{n}{BinaryOp}\PYG{p}{)}\PYG{p}{:}
+        \PYG{k}{if} \PYG{n}{head} \PYG{o}{==} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{left}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:}
+            \PYG{k}{return} \PYG{n}{BinaryOp}\PYG{p}{(}
+                \PYG{n}{op}\PYG{o}{=}\PYG{n}{node}\PYG{o}{.}\PYG{n}{op}\PYG{p}{,}
+                \PYG{n}{left}\PYG{o}{=}\PYG{n}{replace\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{left}\PYG{p}{,} \PYG{n}{tail}\PYG{p}{,} \PYG{n}{new\PYGZus{}subtree}\PYG{p}{)}\PYG{p}{,}
+                \PYG{n}{right}\PYG{o}{=}\PYG{n}{node}\PYG{o}{.}\PYG{n}{right}\PYG{p}{,}
+            \PYG{p}{)}
+        \PYG{k}{if} \PYG{n}{head} \PYG{o}{==} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{right}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:}
+            \PYG{k}{return} \PYG{n}{BinaryOp}\PYG{p}{(}
+                \PYG{n}{op}\PYG{o}{=}\PYG{n}{node}\PYG{o}{.}\PYG{n}{op}\PYG{p}{,}
+                \PYG{n}{left}\PYG{o}{=}\PYG{n}{node}\PYG{o}{.}\PYG{n}{left}\PYG{p}{,}
+                \PYG{n}{right}\PYG{o}{=}\PYG{n}{replace\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{right}\PYG{p}{,} \PYG{n}{tail}\PYG{p}{,} \PYG{n}{new\PYGZus{}subtree}\PYG{p}{)}\PYG{p}{,}
+            \PYG{p}{)}
+    \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{Invalid path }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{path}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ for node }\PYG{l+s+si}{\PYGZob{}}\PYG{n+nb}{type}\PYG{p}{(}\PYG{n}{node}\PYG{p}{)}\PYG{o}{.}\PYG{n+nv+vm}{\PYGZus{}\PYGZus{}name\PYGZus{}\PYGZus{}}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{tree\PYGZus{}depth}\PYG{p}{(}\PYG{n}{node}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n+nb}{int}\PYG{p}{:}
+    \PYG{k}{if} \PYG{n+nb}{isinstance}\PYG{p}{(}\PYG{n}{node}\PYG{p}{,} \PYG{n}{UnaryOp}\PYG{p}{)}\PYG{p}{:}
+        \PYG{k}{return} \PYG{l+m+mi}{1} \PYG{o}{+} \PYG{n}{tree\PYGZus{}depth}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{child}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n+nb}{isinstance}\PYG{p}{(}\PYG{n}{node}\PYG{p}{,} \PYG{n}{BinaryOp}\PYG{p}{)}\PYG{p}{:}
+        \PYG{k}{return} \PYG{l+m+mi}{1} \PYG{o}{+} \PYG{n+nb}{max}\PYG{p}{(}\PYG{n}{tree\PYGZus{}depth}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{left}\PYG{p}{)}\PYG{p}{,} \PYG{n}{tree\PYGZus{}depth}\PYG{p}{(}\PYG{n}{node}\PYG{o}{.}\PYG{n}{right}\PYG{p}{)}\PYG{p}{)}
+    \PYG{k}{return} \PYG{l+m+mi}{0}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{\PYGZus{}within\PYGZus{}limits}\PYG{p}{(}\PYG{n}{node}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{,} \PYG{n}{max\PYGZus{}depth}\PYG{p}{:} \PYG{n}{Optional}\PYG{p}{[}\PYG{n+nb}{int}\PYG{p}{]}\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n+nb}{bool}\PYG{p}{:}
+    \PYG{k}{if} \PYG{n}{max\PYGZus{}depth} \PYG{o+ow}{is} \PYG{o+ow}{not} \PYG{k+kc}{None} \PYG{o+ow}{and} \PYG{n}{tree\PYGZus{}depth}\PYG{p}{(}\PYG{n}{node}\PYG{p}{)} \PYG{o}{\PYGZgt{}} \PYG{n}{max\PYGZus{}depth}\PYG{p}{:}
+        \PYG{k}{return} \PYG{k+kc}{False}
+    \PYG{k}{return} \PYG{k+kc}{True}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{subtree\PYGZus{}crossover}\PYG{p}{(}
+    \PYG{n}{parent\PYGZus{}a}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{,}
+    \PYG{n}{parent\PYGZus{}b}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{,}
+    \PYG{n}{rng}\PYG{p}{:} \PYG{n}{random}\PYG{o}{.}\PYG{n}{Random}\PYG{p}{,}
+    \PYG{n}{max\PYGZus{}depth}\PYG{p}{:} \PYG{n}{Optional}\PYG{p}{[}\PYG{n+nb}{int}\PYG{p}{]} \PYG{o}{=} \PYG{k+kc}{None}\PYG{p}{,}
+    \PYG{n}{max\PYGZus{}attempts}\PYG{p}{:} \PYG{n+nb}{int} \PYG{o}{=} \PYG{l+m+mi}{25}\PYG{p}{,}
+\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{Tuple}\PYG{p}{[}\PYG{n}{Node}\PYG{p}{,} \PYG{n}{Node}\PYG{p}{]}\PYG{p}{:}
+    \PYG{k}{if} \PYG{n}{max\PYGZus{}attempts} \PYG{o}{\PYGZlt{}} \PYG{l+m+mi}{1}\PYG{p}{:}
+        \PYG{n}{max\PYGZus{}attempts} \PYG{o}{=} \PYG{l+m+mi}{1}
+    \PYG{k}{for} \PYG{n}{\PYGZus{}} \PYG{o+ow}{in} \PYG{n+nb}{range}\PYG{p}{(}\PYG{n}{max\PYGZus{}attempts}\PYG{p}{)}\PYG{p}{:}
+        \PYG{n}{path\PYGZus{}a} \PYG{o}{=} \PYG{n}{random\PYGZus{}subtree\PYGZus{}path}\PYG{p}{(}\PYG{n}{parent\PYGZus{}a}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{)}
+        \PYG{n}{path\PYGZus{}b} \PYG{o}{=} \PYG{n}{random\PYGZus{}subtree\PYGZus{}path}\PYG{p}{(}\PYG{n}{parent\PYGZus{}b}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{)}
+        \PYG{n}{subtree\PYGZus{}a} \PYG{o}{=} \PYG{n}{get\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{parent\PYGZus{}a}\PYG{p}{,} \PYG{n}{path\PYGZus{}a}\PYG{p}{)}
+        \PYG{n}{subtree\PYGZus{}b} \PYG{o}{=} \PYG{n}{get\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{parent\PYGZus{}b}\PYG{p}{,} \PYG{n}{path\PYGZus{}b}\PYG{p}{)}
+        \PYG{n}{child\PYGZus{}a} \PYG{o}{=} \PYG{n}{replace\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{parent\PYGZus{}a}\PYG{p}{,} \PYG{n}{path\PYGZus{}a}\PYG{p}{,} \PYG{n}{subtree\PYGZus{}b}\PYG{p}{)}
+        \PYG{n}{child\PYGZus{}b} \PYG{o}{=} \PYG{n}{replace\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{parent\PYGZus{}b}\PYG{p}{,} \PYG{n}{path\PYGZus{}b}\PYG{p}{,} \PYG{n}{subtree\PYGZus{}a}\PYG{p}{)}
+        \PYG{k}{if} \PYG{n}{\PYGZus{}within\PYGZus{}limits}\PYG{p}{(}\PYG{n}{child\PYGZus{}a}\PYG{p}{,} \PYG{n}{max\PYGZus{}depth}\PYG{p}{)} \PYG{o+ow}{and} \PYG{n}{\PYGZus{}within\PYGZus{}limits}\PYG{p}{(}
+            \PYG{n}{child\PYGZus{}b}\PYG{p}{,} \PYG{n}{max\PYGZus{}depth}
+        \PYG{p}{)}\PYG{p}{:}
+            \PYG{k}{return} \PYG{n}{child\PYGZus{}a}\PYG{p}{,} \PYG{n}{child\PYGZus{}b}
+        \PYG{k}{if} \PYG{n}{max\PYGZus{}depth} \PYG{o+ow}{is} \PYG{k+kc}{None}\PYG{p}{:}
+            \PYG{k}{return} \PYG{n}{child\PYGZus{}a}\PYG{p}{,} \PYG{n}{child\PYGZus{}b}
+    \PYG{k}{return} \PYG{n}{parent\PYGZus{}a}\PYG{p}{,} \PYG{n}{parent\PYGZus{}b}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{subtree\PYGZus{}mutation}\PYG{p}{(}
+    \PYG{n}{parent}\PYG{p}{:} \PYG{n}{Node}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{:} \PYG{n}{random}\PYG{o}{.}\PYG{n}{Random}\PYG{p}{,} \PYG{n}{config}\PYG{p}{:} \PYG{n}{GenerationConfig}
+\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{Node}\PYG{p}{:}
+    \PYG{n}{path} \PYG{o}{=} \PYG{n}{random\PYGZus{}subtree\PYGZus{}path}\PYG{p}{(}\PYG{n}{parent}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{)}
+    \PYG{n}{depth} \PYG{o}{=} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{path}\PYG{p}{)}
+    \PYG{n}{remaining} \PYG{o}{=} \PYG{n+nb}{max}\PYG{p}{(}\PYG{n}{config}\PYG{o}{.}\PYG{n}{max\PYGZus{}depth} \PYG{o}{\PYGZhy{}} \PYG{n}{depth}\PYG{p}{,} \PYG{l+m+mi}{0}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n}{remaining} \PYG{o}{!=} \PYG{n}{config}\PYG{o}{.}\PYG{n}{max\PYGZus{}depth}\PYG{p}{:}
+        \PYG{n}{config} \PYG{o}{=} \PYG{n}{replace}\PYG{p}{(}\PYG{n}{config}\PYG{p}{,} \PYG{n}{max\PYGZus{}depth}\PYG{o}{=}\PYG{n}{remaining}\PYG{p}{)}
+    \PYG{n}{new\PYGZus{}subtree} \PYG{o}{=} \PYG{n}{generate\PYGZus{}random\PYGZus{}tree}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{,} \PYG{n}{config}\PYG{p}{)}
+    \PYG{k}{return} \PYG{n}{replace\PYGZus{}subtree}\PYG{p}{(}\PYG{n}{parent}\PYG{p}{,} \PYG{n}{path}\PYG{p}{,} \PYG{n}{new\PYGZus{}subtree}\PYG{p}{)}
+\end{MintedVerbatim}

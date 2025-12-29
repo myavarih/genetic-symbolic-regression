@@ -35,11 +35,8 @@ def tree_mse(
         raise ValueError("xs and ys must be the same length")
     if not xs:
         raise ValueError("xs and ys must be non-empty")
-    total = 0.0
     preds = evaluate_tree(tree, xs, method=method)
-    for pred, y in zip(preds, ys):
+    for pred in preds:
         if not math.isfinite(pred):
             return non_finite_penalty
-        diff = pred - y
-        total += diff * diff
-    return total / len(xs)
+    return mean_squared_error(ys, preds)

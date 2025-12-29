@@ -1,23 +1,55 @@
 \xpg@aux {}{persian}
-\contentsline {chapter}{\numberline {\LRE {۱}}مقدمه}{\LRE {۲}}{chapter.1}%
-\contentsline {section}{\numberline {\LRE {۱}.\LRE {۱}}منابع}{\LRE {۲}}{section.1.1}%
-\contentsline {section}{\numberline {\LRE {۱}.\LRE {۲}}نحوه استفاده از هوش مصنوعی}{\LRE {۳}}{section.1.2}%
-\contentsline {section}{\numberline {\LRE {۱}.\LRE {۳}}روند پیاده‌سازی}{\LRE {۳}}{section.1.3}%
-\contentsline {chapter}{\numberline {\LRE {۲}}مبانی نظری}{\LRE {۴}}{chapter.2}%
-\contentsline {section}{\numberline {\LRE {۲}.\LRE {۱}}رگرسیون نمادین}{\LRE {۴}}{section.2.1}%
-\contentsline {section}{\numberline {\LRE {۲}.\LRE {۲}}برنامه‌نویسی ژنتیکی}{\LRE {۴}}{section.2.2}%
-\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۱}}تولید جمعیت اولیه}{\LRE {۴}}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۲}}سنجش جمعیت}{\LRE {۴}}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۳}}انتخاب نمونه برای ایجاد تغییر}{\LRE {۵}}{subsection.2.2.3}%
-\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۴}}elitism}{\LRE {۵}}{subsection.2.2.4}%
-\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۵}}crossover}{\LRE {۵}}{subsection.2.2.5}%
-\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۶}}mutation}{\LRE {۵}}{subsection.2.2.6}%
-\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۷}}کدگذاری مسئله}{\LRE {۵}}{subsection.2.2.7}%
-\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۸}}کنترل جمعیت}{\LRE {۵}}{subsection.2.2.8}%
-\contentsline {chapter}{\numberline {\LRE {۳}}آزمایش‌ها}{\LRE {۷}}{chapter.3}%
-\contentsline {section}{\numberline {\LRE {۳}.\LRE {۱}}اندازه جمعیت}{\LRE {۷}}{section.3.1}%
-\contentsline {section}{\numberline {\LRE {۳}.\LRE {۲}}حذف عملگر}{\LRE {۷}}{section.3.2}%
-\contentsline {chapter}{\numberline {\LRE {۴}}نتایج}{\LRE {۸}}{chapter.4}%
-\contentsline {section}{\numberline {\LRE {۴}.\LRE {۱}}نتایج کمی}{\LRE {۸}}{section.4.1}%
-\contentsline {section}{\numberline {\LRE {۴}.\LRE {۲}}نتایج کیفی}{\LRE {۸}}{section.4.2}%
-\contentsline {chapter}{\numberline {\LRE {۵}}جمع‌بندی}{\LRE {۹}}{chapter.5}%
+\contentsline {chapter}{\numberline {\LRE {۱}}مقدمه}{\LRE {۳}}{chapter.1}%
+\contentsline {section}{\numberline {\LRE {۱}.\LRE {۱}}منابع}{\LRE {۳}}{section.1.1}%
+\contentsline {section}{\numberline {\LRE {۱}.\LRE {۲}}نحوه استفاده از هوش مصنوعی}{\LRE {۴}}{section.1.2}%
+\contentsline {section}{\numberline {\LRE {۱}.\LRE {۳}}روند پیاده‌سازی}{\LRE {۴}}{section.1.3}%
+\contentsline {chapter}{\numberline {\LRE {۲}}مبانی نظری}{\LRE {۵}}{chapter.2}%
+\contentsline {section}{\numberline {\LRE {۲}.\LRE {۱}}رگرسیون نمادین}{\LRE {۵}}{section.2.1}%
+\contentsline {section}{\numberline {\LRE {۲}.\LRE {۲}}برنامه‌نویسی ژنتیکی}{\LRE {۵}}{section.2.2}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۱}}تولید جمعیت اولیه}{\LRE {۵}}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۲}}سنجش جمعیت}{\LRE {۵}}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۳}}انتخاب نمونه برای ایجاد تغییر}{\LRE {۶}}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۴}}elitism}{\LRE {۶}}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۵}}crossover}{\LRE {۶}}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۶}}mutation}{\LRE {۶}}{subsection.2.2.6}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۷}}کدگذاری مسئله}{\LRE {۶}}{subsection.2.2.7}%
+\contentsline {subsection}{\numberline {\LRE {۲}.\LRE {۲}.\LRE {۸}}کنترل جمعیت}{\LRE {۶}}{subsection.2.2.8}%
+\contentsline {chapter}{\numberline {\LRE {۳}}توضیح پیاده سازی}{٨}{chapter.3}%
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۱}}نودها و عملگرها}{٨}{section.3.1}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۲}}تولید رندوم درخت}{\LRE {۱۰}}{section.3.2}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۳}}سنجش درخت}{١٢}{section.3.3}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۴}}تعریف فرد}{\LRE {۱۳}}{section.3.4}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۵}}انتخاب}{\LRE {۱۳}}{section.3.5}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۶}}ایجاد تغییر و تولید نسل بعد (عملگرها)}{\LRE {۱۴}}{section.3.6}%
+\contentsline {subsection}{\numberline {\LRE {۳}.\LRE {۶}.\LRE {۱}}crossover}{\LRE {۱۴}}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {\LRE {۳}.\LRE {۶}.\LRE {۲}}mutation}{١٥}{subsection.3.6.2}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۷}}تکامل}{١٧}{section.3.7}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۸}}خواندن داده ها}{٢٠}{section.3.8}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۹}}ساده سازی داده ها}{٢١}{section.3.9}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۱۰}}منطق اصلی برنامه}{\LRE {۲۳}}{section.3.10}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {section}{\numberline {\LRE {۳}.\LRE {۱۱}}تولید داده ها}{٢٧}{section.3.11}%
+\xpg@aux {}{english}
+\xpg@aux {}{persian}
+\contentsline {chapter}{\numberline {\LRE {۴}}آزمایش‌ها}{\LRE {۲۹}}{chapter.4}%
+\contentsline {section}{\numberline {\LRE {۴}.\LRE {۱}}اثر اندازه جمعیت}{\LRE {۲۹}}{section.4.1}%
+\contentsline {section}{\numberline {\LRE {۴}.\LRE {۲}}حذف عملگر}{\LRE {۲۹}}{section.4.2}%

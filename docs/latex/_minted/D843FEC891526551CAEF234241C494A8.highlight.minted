@@ -1,0 +1,76 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{\PYGZus{}\PYGZus{}future\PYGZus{}\PYGZus{}}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{annotations}
+
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{dataclasses}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{dataclass}\PYG{p}{,} \PYG{n}{field}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{random}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{typing}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{Sequence}\PYG{p}{,} \PYG{n}{Tuple}
+
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{.}\PYG{n+nn}{nodes}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{BINARY\PYGZus{}OPERATORS}\PYG{p}{,} \PYG{n}{UNARY\PYGZus{}OPERATORS}\PYG{p}{,} \PYG{n}{BinaryOp}\PYG{p}{,} \PYG{n}{Constant}\PYG{p}{,} \PYG{n}{Node}\PYG{p}{,} \PYG{n}{UnaryOp}\PYG{p}{,} \PYG{n}{Variable}
+
+
+\PYG{n+nd}{@dataclass}\PYG{p}{(}\PYG{n}{frozen}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{GenerationConfig}\PYG{p}{:}
+    \PYG{n}{max\PYGZus{}depth}\PYG{p}{:} \PYG{n+nb}{int}
+    \PYG{n}{p\PYGZus{}terminal}\PYG{p}{:} \PYG{n+nb}{float} \PYG{o}{=} \PYG{l+m+mf}{0.3}
+    \PYG{n}{p\PYGZus{}constant}\PYG{p}{:} \PYG{n+nb}{float} \PYG{o}{=} \PYG{l+m+mf}{0.5}
+    \PYG{n}{const\PYGZus{}range}\PYG{p}{:} \PYG{n}{Tuple}\PYG{p}{[}\PYG{n+nb}{float}\PYG{p}{,} \PYG{n+nb}{float}\PYG{p}{]} \PYG{o}{=} \PYG{p}{(}\PYG{o}{\PYGZhy{}}\PYG{l+m+mf}{5.0}\PYG{p}{,} \PYG{l+m+mf}{5.0}\PYG{p}{)}
+    \PYG{n}{variable\PYGZus{}name}\PYG{p}{:} \PYG{n+nb}{str} \PYG{o}{=} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{x}\PYG{l+s+s2}{\PYGZdq{}}
+    \PYG{n}{unary\PYGZus{}ops}\PYG{p}{:} \PYG{n}{Sequence}\PYG{p}{[}\PYG{n+nb}{str}\PYG{p}{]} \PYG{o}{=} \PYG{n}{field}\PYG{p}{(}
+        \PYG{n}{default\PYGZus{}factory}\PYG{o}{=}\PYG{k}{lambda}\PYG{p}{:} \PYG{n+nb}{tuple}\PYG{p}{(}\PYG{n}{UNARY\PYGZus{}OPERATORS}\PYG{o}{.}\PYG{n}{keys}\PYG{p}{(}\PYG{p}{)}\PYG{p}{)}
+    \PYG{p}{)}
+    \PYG{n}{binary\PYGZus{}ops}\PYG{p}{:} \PYG{n}{Sequence}\PYG{p}{[}\PYG{n+nb}{str}\PYG{p}{]} \PYG{o}{=} \PYG{n}{field}\PYG{p}{(}
+        \PYG{n}{default\PYGZus{}factory}\PYG{o}{=}\PYG{k}{lambda}\PYG{p}{:} \PYG{n+nb}{tuple}\PYG{p}{(}\PYG{n}{BINARY\PYGZus{}OPERATORS}\PYG{o}{.}\PYG{n}{keys}\PYG{p}{(}\PYG{p}{)}\PYG{p}{)}
+    \PYG{p}{)}
+
+    \PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{\PYGZus{}\PYGZus{}post\PYGZus{}init\PYGZus{}\PYGZus{}}\PYG{p}{(}\PYG{n+nb+bp}{self}\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{k+kc}{None}\PYG{p}{:}
+        \PYG{k}{if} \PYG{n+nb+bp}{self}\PYG{o}{.}\PYG{n}{max\PYGZus{}depth} \PYG{o}{\PYGZlt{}} \PYG{l+m+mi}{0}\PYG{p}{:}
+            \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{max\PYGZus{}depth must be \PYGZgt{}= 0}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+        \PYG{k}{if} \PYG{o+ow}{not} \PYG{l+m+mf}{0.0} \PYG{o}{\PYGZlt{}}\PYG{o}{=} \PYG{n+nb+bp}{self}\PYG{o}{.}\PYG{n}{p\PYGZus{}terminal} \PYG{o}{\PYGZlt{}}\PYG{o}{=} \PYG{l+m+mf}{1.0}\PYG{p}{:}
+            \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{p\PYGZus{}terminal must be between 0 and 1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+        \PYG{k}{if} \PYG{o+ow}{not} \PYG{l+m+mf}{0.0} \PYG{o}{\PYGZlt{}}\PYG{o}{=} \PYG{n+nb+bp}{self}\PYG{o}{.}\PYG{n}{p\PYGZus{}constant} \PYG{o}{\PYGZlt{}}\PYG{o}{=} \PYG{l+m+mf}{1.0}\PYG{p}{:}
+            \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{p\PYGZus{}constant must be between 0 and 1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+        \PYG{n}{low}\PYG{p}{,} \PYG{n}{high} \PYG{o}{=} \PYG{n+nb+bp}{self}\PYG{o}{.}\PYG{n}{const\PYGZus{}range}
+        \PYG{k}{if} \PYG{n}{low} \PYG{o}{\PYGZgt{}}\PYG{o}{=} \PYG{n}{high}\PYG{p}{:}
+            \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{const\PYGZus{}range must be (low, high) with low \PYGZlt{} high}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{generate\PYGZus{}random\PYGZus{}tree}\PYG{p}{(}
+    \PYG{n}{rng}\PYG{p}{:} \PYG{n}{random}\PYG{o}{.}\PYG{n}{Random}\PYG{p}{,} \PYG{n}{config}\PYG{p}{:} \PYG{n}{GenerationConfig}\PYG{p}{,} \PYG{n}{current\PYGZus{}depth}\PYG{p}{:} \PYG{n+nb}{int} \PYG{o}{=} \PYG{l+m+mi}{0}
+\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{Node}\PYG{p}{:}
+    \PYG{k}{if} \PYG{n}{current\PYGZus{}depth} \PYG{o}{\PYGZgt{}}\PYG{o}{=} \PYG{n}{config}\PYG{o}{.}\PYG{n}{max\PYGZus{}depth}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{\PYGZus{}random\PYGZus{}terminal}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{,} \PYG{n}{config}\PYG{p}{)}
+
+    \PYG{k}{if} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{random}\PYG{p}{(}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{n}{config}\PYG{o}{.}\PYG{n}{p\PYGZus{}terminal}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{\PYGZus{}random\PYGZus{}terminal}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{,} \PYG{n}{config}\PYG{p}{)}
+
+    \PYG{k}{if} \PYG{o+ow}{not} \PYG{n}{config}\PYG{o}{.}\PYG{n}{unary\PYGZus{}ops} \PYG{o+ow}{and} \PYG{o+ow}{not} \PYG{n}{config}\PYG{o}{.}\PYG{n}{binary\PYGZus{}ops}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{\PYGZus{}random\PYGZus{}terminal}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{,} \PYG{n}{config}\PYG{p}{)}
+
+    \PYG{n}{use\PYGZus{}unary} \PYG{o}{=} \PYG{n}{\PYGZus{}choose\PYGZus{}unary}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{,} \PYG{n}{config}\PYG{o}{.}\PYG{n}{unary\PYGZus{}ops}\PYG{p}{,} \PYG{n}{config}\PYG{o}{.}\PYG{n}{binary\PYGZus{}ops}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n}{use\PYGZus{}unary}\PYG{p}{:}
+        \PYG{n}{op} \PYG{o}{=} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{choice}\PYG{p}{(}\PYG{n+nb}{list}\PYG{p}{(}\PYG{n}{config}\PYG{o}{.}\PYG{n}{unary\PYGZus{}ops}\PYG{p}{)}\PYG{p}{)}
+        \PYG{n}{child} \PYG{o}{=} \PYG{n}{generate\PYGZus{}random\PYGZus{}tree}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{,} \PYG{n}{config}\PYG{p}{,} \PYG{n}{current\PYGZus{}depth} \PYG{o}{+} \PYG{l+m+mi}{1}\PYG{p}{)}
+        \PYG{k}{return} \PYG{n}{UnaryOp}\PYG{p}{(}\PYG{n}{op}\PYG{o}{=}\PYG{n}{op}\PYG{p}{,} \PYG{n}{child}\PYG{o}{=}\PYG{n}{child}\PYG{p}{)}
+
+    \PYG{n}{op} \PYG{o}{=} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{choice}\PYG{p}{(}\PYG{n+nb}{list}\PYG{p}{(}\PYG{n}{config}\PYG{o}{.}\PYG{n}{binary\PYGZus{}ops}\PYG{p}{)}\PYG{p}{)}
+    \PYG{n}{left} \PYG{o}{=} \PYG{n}{generate\PYGZus{}random\PYGZus{}tree}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{,} \PYG{n}{config}\PYG{p}{,} \PYG{n}{current\PYGZus{}depth} \PYG{o}{+} \PYG{l+m+mi}{1}\PYG{p}{)}
+    \PYG{n}{right} \PYG{o}{=} \PYG{n}{generate\PYGZus{}random\PYGZus{}tree}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{,} \PYG{n}{config}\PYG{p}{,} \PYG{n}{current\PYGZus{}depth} \PYG{o}{+} \PYG{l+m+mi}{1}\PYG{p}{)}
+    \PYG{k}{return} \PYG{n}{BinaryOp}\PYG{p}{(}\PYG{n}{op}\PYG{o}{=}\PYG{n}{op}\PYG{p}{,} \PYG{n}{left}\PYG{o}{=}\PYG{n}{left}\PYG{p}{,} \PYG{n}{right}\PYG{o}{=}\PYG{n}{right}\PYG{p}{)}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{\PYGZus{}choose\PYGZus{}unary}\PYG{p}{(}
+    \PYG{n}{rng}\PYG{p}{:} \PYG{n}{random}\PYG{o}{.}\PYG{n}{Random}\PYG{p}{,} \PYG{n}{unary\PYGZus{}ops}\PYG{p}{:} \PYG{n}{Sequence}\PYG{p}{[}\PYG{n+nb}{str}\PYG{p}{]}\PYG{p}{,} \PYG{n}{binary\PYGZus{}ops}\PYG{p}{:} \PYG{n}{Sequence}\PYG{p}{[}\PYG{n+nb}{str}\PYG{p}{]}
+\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n+nb}{bool}\PYG{p}{:}
+    \PYG{k}{if} \PYG{n}{unary\PYGZus{}ops} \PYG{o+ow}{and} \PYG{o+ow}{not} \PYG{n}{binary\PYGZus{}ops}\PYG{p}{:}
+        \PYG{k}{return} \PYG{k+kc}{True}
+    \PYG{k}{if} \PYG{n}{binary\PYGZus{}ops} \PYG{o+ow}{and} \PYG{o+ow}{not} \PYG{n}{unary\PYGZus{}ops}\PYG{p}{:}
+        \PYG{k}{return} \PYG{k+kc}{False}
+    \PYG{k}{return} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{random}\PYG{p}{(}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{l+m+mf}{0.5}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{\PYGZus{}random\PYGZus{}terminal}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{:} \PYG{n}{random}\PYG{o}{.}\PYG{n}{Random}\PYG{p}{,} \PYG{n}{config}\PYG{p}{:} \PYG{n}{GenerationConfig}\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{Node}\PYG{p}{:}
+    \PYG{k}{if} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{random}\PYG{p}{(}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{n}{config}\PYG{o}{.}\PYG{n}{p\PYGZus{}constant}\PYG{p}{:}
+        \PYG{n}{low}\PYG{p}{,} \PYG{n}{high} \PYG{o}{=} \PYG{n}{config}\PYG{o}{.}\PYG{n}{const\PYGZus{}range}
+        \PYG{k}{return} \PYG{n}{Constant}\PYG{p}{(}\PYG{n}{rng}\PYG{o}{.}\PYG{n}{uniform}\PYG{p}{(}\PYG{n}{low}\PYG{p}{,} \PYG{n}{high}\PYG{p}{)}\PYG{p}{)}
+    \PYG{k}{return} \PYG{n}{Variable}\PYG{p}{(}\PYG{n}{config}\PYG{o}{.}\PYG{n}{variable\PYGZus{}name}\PYG{p}{)}
+\end{MintedVerbatim}

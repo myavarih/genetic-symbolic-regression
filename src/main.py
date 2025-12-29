@@ -15,7 +15,7 @@ from src.trees import GenerationConfig, Node
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run symbolic regression via GP.")
     parser.add_argument("--data", type=Path, required=True, help="CSV with x,y columns.")
-    parser.add_argument("--seed", type=int, default=0, help="RNG seed.")
+    parser.add_argument("--seed", type=int, default=42, help="RNG seed.")
     parser.add_argument("--population", type=int, default=100, help="Population size.")
     parser.add_argument("--generations", type=int, default=50, help="Generations to run.")
     parser.add_argument("--max-depth", type=int, default=4, help="Max tree depth.")

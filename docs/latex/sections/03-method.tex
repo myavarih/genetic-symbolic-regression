@@ -1,0 +1,1122 @@
+\chapter{توضیح پیاده سازی}
+
+\section{نودها و عملگرها}
+\EN{\texttt{nodes.py}}:
+در این فایل ابتدا ۳ عملگر تقسیم، رادیکال و توان امن‌سازی شده‌اند.
+سپس عملگرهای تکی و دوتایی موجود تعریف شده‌اند.
+و در نهایت کلاس نود که کلاس پدر بقیه کلاس‌های موجود در فایل است تعریف شده که
+مشخص می‌کنند کلاس‌ها حتما باید تابع \EN{\texttt{evaluate}} را پیاده‌سازی کنند.
+انواع نود:
+\begin{itemize}
+  \item \EN{\texttt{constant}}: یک عدد ثابت است پس \EN{\texttt{evaluate}} آن
+  مقدار خود آن است.
+  \item \EN{\texttt{variable}}: یک متغیر است و \EN{\texttt{evaluate}} آن باز هم
+  مقدار آن است.
+  \item \EN{\texttt{UnaryOp}}: یک عملگر تکی است و تابع \EN{\texttt{evaluate}} آن
+  خروجی تابع مربوط به عملگر با ورودی بچه آن است.
+  \item \EN{\texttt{BinaryOp}}: یک عملگر دوتایی است و تابع \EN{\texttt{evaluate}}
+  آن خروجی تابع مربوط به عملگر با ورودی بچه‌های آن است.
+\end{itemize}
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+import math
+from typing import Callable, Dict
+
+EPSILON = 1e-12
+
+
+def protected_div(numerator: float, denominator: float) -> float:
+    if abs(denominator) < EPSILON:
+        return 1.0
+    return numerator / denominator
+
+
+def protected_sqrt(value: float) -> float:
+    if value < 0:
+        value = abs(value)
+    return math.sqrt(value)
+
+
+def _is_int(value: float, tol: float = 1e-9) -> bool:
+    return abs(value - round(value)) <= tol
+
+
+def protected_pow(base: float, exponent: float) -> float:
+    if base < 0 and not _is_int(exponent):
+        base = abs(base)
+    if abs(base) < EPSILON and exponent < 0:
+        return 1.0
+    try:
+        result = math.pow(base, exponent)
+    except (OverflowError, ValueError):
+        return 1.0
+    if not math.isfinite(result):
+        return 1.0
+    return result
+
+
+UNARY_OPERATORS: Dict[str, Callable[[float], float]] = {
+    "sin": math.sin,
+    "cos": math.cos,
+    "sqrt": protected_sqrt,
+}
+
+BINARY_OPERATORS: Dict[str, Callable[[float, float], float]] = {
+    "+": lambda left, right: left + right,
+    "-": lambda left, right: left - right,
+    "*": lambda left, right: left * right,
+    "/": protected_div,
+    "pow": protected_pow,
+}
+
+
+class Node(ABC):
+    @abstractmethod
+    def evaluate(self, x: float) -> float:
+        raise NotImplementedError
+
+
+@dataclass(frozen=True)
+class Constant(Node):
+    value: float
+
+    def evaluate(self, x: float) -> float:
+        return float(self.value)
+
+    def __str__(self) -> str:
+        return str(self.value)
+
+
+@dataclass(frozen=True)
+class Variable(Node):
+    name: str = "x"
+
+    def evaluate(self, x: float) -> float:
+        return float(x)
+
+    def __str__(self) -> str:
+        return self.name
+
+
+@dataclass(frozen=True)
+class UnaryOp(Node):
+    op: str
+    child: Node
+
+    def __post_init__(self) -> None:
+        if self.op not in UNARY_OPERATORS:
+            raise ValueError(f"Unsupported unary operator: {self.op}")
+
+    def evaluate(self, x: float) -> float:
+        func = UNARY_OPERATORS[self.op]
+        return func(self.child.evaluate(x))
+
+    def __str__(self) -> str:
+        return f"{self.op}({self.child})"
+
+
+@dataclass(frozen=True)
+class BinaryOp(Node):
+    op: str
+    left: Node
+    right: Node
+
+    def __post_init__(self) -> None:
+        if self.op not in BINARY_OPERATORS:
+            raise ValueError(f"Unsupported binary operator: {self.op}")
+
+    def evaluate(self, x: float) -> float:
+        func = BINARY_OPERATORS[self.op]
+        return func(self.left.evaluate(x), self.right.evaluate(x))
+
+    def __str__(self) -> str:
+        return f"({self.left} {self.op} {self.right})"
+\end{minted}
+\end{english}
+
+\section{تولید رندوم درخت}
+در فایل \EN{\texttt{generator.py}} یک کلاس برای کانفیگ‌های مربوط به ساخت رندوم
+درخت داریم. این کانفیگ‌ها شامل موارد زیر هستند:
+\begin{itemize}
+  \item مقدار حداکثر عمق
+  \item احتمال انتخاب ترمینال (متغیر یا عدد ثابت)
+  \item یک بازه برای اعداد ثابت رندوم
+  \item نام متغیر
+  \item عملگرهای تکی و دوتایی
+\end{itemize}
+
+روش کار ساخت رندوم درخت به صورت بازگشتی است. اگر به حداکثر عمق رسیده باشیم یا
+عملگری نداشته باشیم، ترمینال برگردانده می‌شود. در غیر این صورت با احتمال مشخص
+یک ترمینال برمی‌گردد و در غیر این صورت با احتمال ۵۰ درصد یک عملگر تکی انتخاب
+شده و تابع برای مشخص شدن بچه آن صدا زده می‌شود و در نهایت عملگر (به عنوان یک
+نود) برگردانده می‌شود. روند برای عملگرهای دوتایی نیز مشابه است با این تفاوت که
+تابع برای بچه‌های آن صدا زده می‌شود.
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import random
+from typing import Sequence, Tuple
+
+from .nodes import BINARY_OPERATORS, UNARY_OPERATORS, BinaryOp, Constant, Node, UnaryOp, Variable
+
+
+@dataclass(frozen=True)
+class GenerationConfig:
+    max_depth: int
+    p_terminal: float = 0.3
+    p_constant: float = 0.5
+    const_range: Tuple[float, float] = (-5.0, 5.0)
+    variable_name: str = "x"
+    unary_ops: Sequence[str] = field(
+        default_factory=lambda: tuple(UNARY_OPERATORS.keys())
+    )
+    binary_ops: Sequence[str] = field(
+        default_factory=lambda: tuple(BINARY_OPERATORS.keys())
+    )
+
+    def __post_init__(self) -> None:
+        if self.max_depth < 0:
+            raise ValueError("max_depth must be >= 0")
+        if not 0.0 <= self.p_terminal <= 1.0:
+            raise ValueError("p_terminal must be between 0 and 1")
+        if not 0.0 <= self.p_constant <= 1.0:
+            raise ValueError("p_constant must be between 0 and 1")
+        low, high = self.const_range
+        if low >= high:
+            raise ValueError("const_range must be (low, high) with low < high")
+
+
+def generate_random_tree(
+    rng: random.Random, config: GenerationConfig, current_depth: int = 0
+) -> Node:
+    if current_depth >= config.max_depth:
+        return _random_terminal(rng, config)
+
+    if rng.random() < config.p_terminal:
+        return _random_terminal(rng, config)
+
+    if not config.unary_ops and not config.binary_ops:
+        return _random_terminal(rng, config)
+
+    use_unary = _choose_unary(rng, config.unary_ops, config.binary_ops)
+    if use_unary:
+        op = rng.choice(list(config.unary_ops))
+        child = generate_random_tree(rng, config, current_depth + 1)
+        return UnaryOp(op=op, child=child)
+
+    op = rng.choice(list(config.binary_ops))
+    left = generate_random_tree(rng, config, current_depth + 1)
+    right = generate_random_tree(rng, config, current_depth + 1)
+    return BinaryOp(op=op, left=left, right=right)
+
+
+def _choose_unary(
+    rng: random.Random, unary_ops: Sequence[str], binary_ops: Sequence[str]
+) -> bool:
+    if unary_ops and not binary_ops:
+        return True
+    if binary_ops and not unary_ops:
+        return False
+    return rng.random() < 0.5
+
+
+def _random_terminal(rng: random.Random, config: GenerationConfig) -> Node:
+    if rng.random() < config.p_constant:
+        low, high = config.const_range
+        return Constant(rng.uniform(low, high))
+    return Variable(config.variable_name)
+\end{minted}
+\end{english}
+\section{سنجش درخت}
+برای سنجش درخت از ۲ تابع اصلی استفاده می‌کنیم:
+\begin{itemize}
+  \item \EN{\texttt{mean\_squared\_error}} که برای محاسبه \EN{\texttt{MSE}} بر
+  اساس پیش‌بینی‌ها و مقادیر اصلی استفاده می‌شود.
+  \item \EN{\texttt{tree\_mse}} برای محاسبه پیش‌بینی‌های درخت برای \EN{\texttt{x}}
+  های مختلف و سپس محاسبه \EN{\texttt{MSE}} برای آن پیش‌بینی‌ها.
+\end{itemize}
+محاسبه پیش‌بینی‌های یک درخت با فراخوانی تابع \EN{\texttt{evaluate}} روی ریشه آن
+با ورودی مقدار \EN{\texttt{x}} انجام می‌شود.
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+import math
+from typing import Iterable, List, Sequence
+
+from src.trees import Node
+
+
+def mean_squared_error(y_true: Sequence[float], y_pred: Sequence[float]) -> float:
+    if len(y_true) != len(y_pred):
+        raise ValueError("y_true and y_pred must be the same length")
+    if not y_true:
+        raise ValueError("y_true and y_pred must be non-empty")
+    total = 0.0
+    for target, pred in zip(y_true, y_pred):
+        diff = pred - target
+        total += diff * diff
+    return total / len(y_true)
+
+
+def evaluate_tree(tree: Node, xs: Iterable[float], method: str = "recursive") -> List[float]:
+    if method != "recursive":
+        raise ValueError("evaluation_method must be 'recursive'")
+    return [tree.evaluate(x) for x in xs]
+
+
+def tree_mse(
+    tree: Node,
+    xs: Sequence[float],
+    ys: Sequence[float],
+    non_finite_penalty: float = 1e12,
+    method: str = "recursive",
+) -> float:
+    if len(xs) != len(ys):
+        raise ValueError("xs and ys must be the same length")
+    if not xs:
+        raise ValueError("xs and ys must be non-empty")
+    preds = evaluate_tree(tree, xs, method=method)
+    for pred in preds:
+        if not math.isfinite(pred):
+            return non_finite_penalty
+    return mean_squared_error(ys, preds)
+\end{minted}
+\end{english}
+
+\section{تعریف فرد}
+هر فرد شامل یک درخت (نود ریشه) و یک مقدار ضرر است (ضرر معادل خطای
+\EN{\texttt{MSE}} می‌باشد).
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from src.trees import Node
+
+
+@dataclass(frozen=True)
+class Individual:
+    tree: Node
+    loss: float
+\end{minted}
+\end{english}
+
+\section{انتخاب}
+برای انتخاب یک فرد برای ایجاد تغییر و رفتن به نسل بعد از دو روش
+\EN{\texttt{tournament selection}} (پیش‌فرض) و \EN{\texttt{roulette selection}}
+استفاده می‌شود.
+\begin{itemize}
+  \item \EN{\texttt{tournament selection}}: به تعداد اندازه تورنومنت فرد رندوم
+  انتخاب شده و از بین آن‌ها بهترین فرد (کمترین ضرر) انتخاب می‌شود.
+  \item \EN{\texttt{roulette selection}}: افراد با توجه به وزنی که بر اساس میزان
+  ضررشان به آن‌ها داده شده (ضرر کمتر = احتمال بیشتر برای انتخاب شدن) به صورت
+  تصادفی انتخاب می‌شوند.
+\end{itemize}
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+import random
+from typing import List
+
+from src.ga.types import Individual
+
+
+def tournament_selection(
+    individuals: List[Individual], rng: random.Random, tournament_size: int = 3
+) -> Individual:
+    if not individuals:
+        raise ValueError("tournament_selection requires a non-empty population")
+    if tournament_size < 1:
+        raise ValueError("tournament_size must be >= 1")
+    k = min(tournament_size, len(individuals))
+    contenders = rng.sample(individuals, k)
+    return min(contenders, key=lambda ind: ind.loss)
+
+
+def roulette_selection(
+    individuals: List[Individual], rng: random.Random, epsilon: float = 1e-12
+) -> Individual:
+    if not individuals:
+        raise ValueError("roulette_selection requires a non-empty population")
+    weights = []
+    for ind in individuals:
+        loss = max(ind.loss, 0.0)
+        weights.append(1.0 / (loss + epsilon))
+    total = sum(weights)
+    if total <= 0.0:
+        return min(individuals, key=lambda ind: ind.loss)
+    pick = rng.random() * total
+    cumulative = 0.0
+    for ind, weight in zip(individuals, weights):
+        cumulative += weight
+        if cumulative >= pick:
+            return ind
+    return individuals[-1]
+\end{minted}
+\end{english}
+\section{ایجاد تغییر و تولید نسل بعد (عملگرها)}
+در این فایل دو عملگر اصلی \EN{\texttt{crossover}} و \EN{\texttt{mutation}} را
+داریم.
+
+\subsection{crossover}
+ابتدا با کمک تابع \EN{\texttt{random\_subtree\_path}} برای هر کدام از درخت‌ها یک
+مسیر به یک نود آن‌ها (که در واقع یک \EN{\texttt{subtree}} است) به صورت رندوم
+پیدا می‌کند. سپس زیردرخت مربوط به نودی که مسیر به آن اشاره می‌کند را با کمک
+تابع \EN{\texttt{get\_subtree}} در می‌آورد و در نهایت دو زیر‌درخت را با هم
+جایگزین می‌کند. اگر دو درخت تولید شده دارای شرط حداکثر عمق باشند کار تمام است،
+ولی اگر نباشند تا حداکثر \EN{\texttt{max\_attempts}} دوباره
+\EN{\texttt{crossover}} را انجام می‌دهد تا دو درخت تولید شده شرط حداکثر عمق را
+داشته باشند. اگر با حداکثر تعداد امتحان به نتیجه نرسیم، درخت‌های قبل از تغییر
+برگردانده می‌شوند.
+
+تابع \EN{\texttt{\_within\_limits}} وظیفه چک کردن شرط حداکثر عمق را دارد. تابع
+\EN{\texttt{tree\_depth}} عمق درخت را در می‌آورد و در تابع
+\EN{\texttt{\_within\_limits}} استفاده می‌شود.
+
+تابع \EN{\texttt{replace\_subtree}} به شکل بازگشتی (مانند ساخت درخت) با توجه به
+مسیر و درخت جدید درخت را ویرایش می‌کند (در واقع نودی که باید جایگزین شود را
+پیدا کرده و آن را جایگزین می‌کند). روند کار تابع \EN{\texttt{get\_subtree}} نیز
+مشابه تابع \EN{\texttt{replace\_subtree}} است با این تفاوت که ویرایشی انجام
+نمی‌دهد و فقط نود مورد نظر را پیدا می‌کند. تابع
+\EN{\texttt{random\_subtree\_path}} نیز با استفاده از
+\EN{\texttt{iter\_nodes\_with\_paths}} که همه \EN{\texttt{path}} ها را برمی‌گرداند
+یکی از آن مسیرها را به طور رندوم انتخاب می‌کند و برمی‌گرداند.
+
+\subsection{mutation}
+در \EN{\texttt{mutation}} روند کار شبیه \EN{\texttt{crossover}} است با این
+تفاوت که زیردرخت به جای جایگزین شدن با یک زیردرخت از درخت دیگر با یک زیردرخت
+رندوم جایگزین می‌شود.
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+from dataclasses import replace
+import random
+from typing import List, Optional, Tuple
+
+from src.trees import BinaryOp, Node, UnaryOp
+from src.trees.generator import GenerationConfig, generate_random_tree
+
+Path = Tuple[str, ...]
+
+
+def iter_nodes_with_paths(node: Node, path: Path = ()) -> List[Tuple[Node, Path]]:
+    nodes: List[Tuple[Node, Path]] = [(node, path)]
+    if isinstance(node, UnaryOp):
+        nodes.extend(iter_nodes_with_paths(node.child, path + ("child",)))
+    elif isinstance(node, BinaryOp):
+        nodes.extend(iter_nodes_with_paths(node.left, path + ("left",)))
+        nodes.extend(iter_nodes_with_paths(node.right, path + ("right",)))
+    return nodes
+
+
+def random_subtree_path(node: Node, rng: random.Random) -> Path:
+    paths = [path for _, path in iter_nodes_with_paths(node)]
+    return rng.choice(paths)
+
+
+def get_subtree(node: Node, path: Path) -> Node:
+    if not path:
+        return node
+    head, *rest = path
+    tail = tuple(rest)
+    if isinstance(node, UnaryOp) and head == "child":
+        return get_subtree(node.child, tail)
+    if isinstance(node, BinaryOp):
+        if head == "left":
+            return get_subtree(node.left, tail)
+        if head == "right":
+            return get_subtree(node.right, tail)
+    raise ValueError(f"Invalid path {path} for node {type(node).__name__}")
+
+
+def replace_subtree(node: Node, path: Path, new_subtree: Node) -> Node:
+    if not path:
+        return new_subtree
+    head, *rest = path
+    tail = tuple(rest)
+    if isinstance(node, UnaryOp) and head == "child":
+        return UnaryOp(op=node.op, child=replace_subtree(node.child, tail, new_subtree))
+    if isinstance(node, BinaryOp):
+        if head == "left":
+            return BinaryOp(
+                op=node.op,
+                left=replace_subtree(node.left, tail, new_subtree),
+                right=node.right,
+            )
+        if head == "right":
+            return BinaryOp(
+                op=node.op,
+                left=node.left,
+                right=replace_subtree(node.right, tail, new_subtree),
+            )
+    raise ValueError(f"Invalid path {path} for node {type(node).__name__}")
+
+
+def tree_depth(node: Node) -> int:
+    if isinstance(node, UnaryOp):
+        return 1 + tree_depth(node.child)
+    if isinstance(node, BinaryOp):
+        return 1 + max(tree_depth(node.left), tree_depth(node.right))
+    return 0
+
+
+def _within_limits(node: Node, max_depth: Optional[int]) -> bool:
+    if max_depth is not None and tree_depth(node) > max_depth:
+        return False
+    return True
+
+
+def subtree_crossover(
+    parent_a: Node,
+    parent_b: Node,
+    rng: random.Random,
+    max_depth: Optional[int] = None,
+    max_attempts: int = 25,
+) -> Tuple[Node, Node]:
+    if max_attempts < 1:
+        max_attempts = 1
+    for _ in range(max_attempts):
+        path_a = random_subtree_path(parent_a, rng)
+        path_b = random_subtree_path(parent_b, rng)
+        subtree_a = get_subtree(parent_a, path_a)
+        subtree_b = get_subtree(parent_b, path_b)
+        child_a = replace_subtree(parent_a, path_a, subtree_b)
+        child_b = replace_subtree(parent_b, path_b, subtree_a)
+        if _within_limits(child_a, max_depth) and _within_limits(
+            child_b, max_depth
+        ):
+            return child_a, child_b
+        if max_depth is None:
+            return child_a, child_b
+    return parent_a, parent_b
+
+
+def subtree_mutation(
+    parent: Node, rng: random.Random, config: GenerationConfig
+) -> Node:
+    path = random_subtree_path(parent, rng)
+    depth = len(path)
+    remaining = max(config.max_depth - depth, 0)
+    if remaining != config.max_depth:
+        config = replace(config, max_depth=remaining)
+    new_subtree = generate_random_tree(rng, config)
+    return replace_subtree(parent, path, new_subtree)
+\end{minted}
+\end{english}
+\section{تکامل}
+در این فایل ابتدا یک کانفیگ مربوط به تکامل داریم که شامل فیلدهای زیر است:
+\begin{itemize}
+  \item اندازه جمعیت
+  \item مقدار \EN{\texttt{elitism}} (اینکه چند تا از بهترین‌ها مستقیم به نسل بعد بروند)
+  \item مقدار \EN{\texttt{crossover}} و \EN{\texttt{mutation}}
+  \item نوع انتخاب کردن (پیش‌فرض \EN{\texttt{tournament}})
+  \item حداکثر عمق
+  \item حداکثر تلاش‌ها برای \EN{\texttt{crossover}}
+  \item جریمه برای پیش‌بینی بی‌نهایت
+  \item نوع سنجش که در پیاده‌سازی فعلی تنها سنجش \EN{\texttt{recursive}} مجاز است
+\end{itemize}
+
+تابع \EN{\texttt{initialize\_population}} به تعداد اندازه جمعیت درخت رندوم تولید
+می‌کند و برمی‌گرداند. تابع \EN{\texttt{evaluate\_population}} جمعیت را سنجش
+کرده و یک لیست از افراد سنجش شده برمی‌گرداند. تابع \EN{\texttt{select\_parent}}
+با یکی از دو روش انتخاب یک فرد را انتخاب می‌کند. تابع
+\EN{\texttt{evolve\_generation}} نسل را تکامل می‌دهد:
+ابتدا تعدادی از بهترین‌های هر نسل را مستقیماً به نسل بعد می‌برد
+(\EN{\texttt{elites}}) - به صورت پیش‌فرض یک نفر. سپس از بین بقیه تا زمانی که
+جمعیت به تعداد مطلوب نرسیده به صورت رندوم یا \EN{\texttt{crossover}} انجام
+می‌دهد یا \EN{\texttt{mutation}} و در نهایت نسل بعدی را برمی‌گرداند.
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+from dataclasses import dataclass
+import random
+from typing import List, Optional, Sequence, Tuple
+
+from src.fitness import tree_mse
+from src.ga.operators import subtree_crossover, subtree_mutation
+from src.ga.selection import roulette_selection, tournament_selection
+from src.ga.types import Individual
+from src.trees import Node
+from src.trees.generator import GenerationConfig, generate_random_tree
+
+
+@dataclass(frozen=True)
+class EvolutionConfig:
+    population_size: int
+    elitism: int = 1
+    crossover_rate: float = 0.9
+    mutation_rate: float = 0.1
+    selection_method: str = "tournament"
+    tournament_size: int = 3
+    max_depth: Optional[int] = None
+    max_crossover_attempts: int = 25
+    non_finite_penalty: float = 1e12
+    evaluation_method: str = "recursive"
+
+    def __post_init__(self) -> None:
+        if self.population_size < 1:
+            raise ValueError("population_size must be >= 1")
+        if self.elitism < 0:
+            raise ValueError("elitism must be >= 0")
+        if not 0.0 <= self.crossover_rate <= 1.0:
+            raise ValueError("crossover_rate must be between 0 and 1")
+        if not 0.0 <= self.mutation_rate <= 1.0:
+            raise ValueError("mutation_rate must be between 0 and 1")
+        if self.evaluation_method != "recursive":
+            raise ValueError("evaluation_method must be 'recursive'")
+
+
+def initialize_population(
+    rng: random.Random, config: GenerationConfig, size: int
+) -> List[Node]:
+    if size < 1:
+        raise ValueError("size must be >= 1")
+    return [generate_random_tree(rng, config) for _ in range(size)]
+
+
+def evaluate_population(
+    population: Sequence[Node],
+    xs: Sequence[float],
+    ys: Sequence[float],
+    non_finite_penalty: float = 1e12,
+    method: str = "recursive",
+) -> List[Individual]:
+    return [
+        Individual(
+            tree=tree,
+            loss=tree_mse(
+                tree, xs, ys, non_finite_penalty=non_finite_penalty, method=method
+            ),
+        )
+        for tree in population
+    ]
+
+
+def select_parent(
+    individuals: List[Individual],
+    rng: random.Random,
+    method: str,
+    tournament_size: int,
+) -> Individual:
+    if method == "tournament":
+        return tournament_selection(individuals, rng, tournament_size)
+    if method == "roulette":
+        return roulette_selection(individuals, rng)
+    raise ValueError(f"Unknown selection method: {method}")
+
+
+def evolve_generation(
+    population: List[Node],
+    xs: Sequence[float],
+    ys: Sequence[float],
+    rng: random.Random,
+    generation_config: GenerationConfig,
+    evolution_config: EvolutionConfig,
+) -> Tuple[List[Node], List[Individual]]:
+    evaluated = evaluate_population(
+        population,
+        xs,
+        ys,
+        evolution_config.non_finite_penalty,
+        method=evolution_config.evaluation_method,
+    )
+    evaluated.sort(key=lambda ind: ind.loss)
+    elites = [ind.tree for ind in evaluated[: min(evolution_config.elitism, len(evaluated))]]
+
+    next_population: List[Node] = list(elites)
+    while len(next_population) < evolution_config.population_size:
+        if rng.random() < evolution_config.crossover_rate and len(evaluated) >= 2:
+            parent_a = select_parent(
+                evaluated, rng, evolution_config.selection_method, evolution_config.tournament_size
+            )
+            parent_b = select_parent(
+                evaluated, rng, evolution_config.selection_method, evolution_config.tournament_size
+            )
+            child_a, child_b = subtree_crossover(
+                parent_a.tree,
+                parent_b.tree,
+                rng,
+                max_depth=evolution_config.max_depth,
+                max_attempts=evolution_config.max_crossover_attempts,
+            )
+            if rng.random() < evolution_config.mutation_rate:
+                child_a = subtree_mutation(child_a, rng, generation_config)
+            if rng.random() < evolution_config.mutation_rate:
+                child_b = subtree_mutation(child_b, rng, generation_config)
+            next_population.append(child_a)
+            if len(next_population) < evolution_config.population_size:
+                next_population.append(child_b)
+        else:
+            parent = select_parent(
+                evaluated, rng, evolution_config.selection_method, evolution_config.tournament_size
+            )
+            child = parent.tree
+            if rng.random() < evolution_config.mutation_rate:
+                child = subtree_mutation(child, rng, generation_config)
+            next_population.append(child)
+
+    return next_population[: evolution_config.population_size], evaluated
+\end{minted}
+\end{english}
+\section{خواندن داده ها}
+در این فایل تابع مورد نیاز برای خواندن داده‌ها از یک فایل \EN{\texttt{csv}}
+آورده شده است.
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+from typing import List, Tuple
+
+
+def load_csv_xy(path: Path) -> Tuple[List[float], List[float]]:
+    xs: List[float] = []
+    ys: List[float] = []
+    with path.open(newline="") as f:
+        reader = csv.reader(f)
+        for line_num, row in enumerate(reader, start=1):
+            if not row:
+                continue
+            try:
+                x_val = float(row[0])
+                y_val = float(row[1])
+            except (ValueError, IndexError) as exc:
+                if len(row) >= 2:
+                    first = row[0].strip().lower()
+                    second = row[1].strip().lower()
+                    if first == "x" and second == "y":
+                        continue
+                raise ValueError(
+                    f"Invalid row in {path} at line {line_num}: {row}"
+                ) from exc
+            xs.append(x_val)
+            ys.append(y_val)
+    if not xs:
+        raise ValueError(f"No data found in {path}")
+    return xs, ys
+\end{minted}
+\end{english}
+\section{ساده سازی داده ها}
+بعد از دیدن جواب‌های داده شده به این نتیجه رسیدم تابع‌های نهایی با ساده‌سازی
+می‌توانند زیباتر شوند. در این فایل با کمک یک تابع \EN{\texttt{simplify}} که تا
+وقتی دیگر تغییری ایجاد نشود ساده‌سازی را با تابع
+\EN{\texttt{simplify\_once}} انجام می‌دهد، ساده‌سازی‌های زیر انجام می‌شوند:
+\begin{itemize}
+  \item \EN{\texttt{radical(4) = 2}}
+  \item \EN{\texttt{x + 0 = 0 + x = x}}
+  \item \EN{\texttt{x - 0 = x}}
+  \item \EN{\texttt{x * 0 = 0 * x = 0}}
+  \item \EN{\texttt{x * 1 = 1 * x = x}}
+  \item \EN{\texttt{x * x = x pow 2}}
+  \item \EN{\texttt{x * (x pow 2) = x pow 3}}
+  \item \EN{\texttt{x / 1 = x}}
+  \item \EN{\texttt{x pow 0 = 1}}
+  \item \EN{\texttt{x pow 1 = x}}
+  \item \EN{\texttt{1 pow x = 1}}
+\end{itemize}
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+from typing import Optional
+
+from src.trees import (
+    BINARY_OPERATORS,
+    UNARY_OPERATORS,
+    BinaryOp,
+    Constant,
+    Node,
+    UnaryOp,
+    Variable,
+)
+
+
+def simplify(node: Node, max_iterations: int = 10) -> Node:
+    current = node
+    for _ in range(max_iterations):
+        simplified = _simplify_once(current)
+        if simplified == current:
+            break
+        current = simplified
+    return current
+
+
+def _simplify_once(node: Node) -> Node:
+    if isinstance(node, (Constant, Variable)):
+        return node
+
+    if isinstance(node, UnaryOp):
+        child = _simplify_once(node.child)
+        if isinstance(child, Constant):
+            value = UNARY_OPERATORS[node.op](child.value)
+            return Constant(float(value))
+        return UnaryOp(op=node.op, child=child)
+
+    if isinstance(node, BinaryOp):
+        left = _simplify_once(node.left)
+        right = _simplify_once(node.right)
+        if isinstance(left, Constant) and isinstance(right, Constant):
+            value = BINARY_OPERATORS[node.op](left.value, right.value)
+            return Constant(float(value))
+
+        if node.op == "+":
+            if _is_zero(left):
+                return right
+            if _is_zero(right):
+                return left
+        elif node.op == "-":
+            if _is_zero(right):
+                return left
+        elif node.op == "*":
+            if _is_zero(left) or _is_zero(right):
+                return Constant(0.0)
+            if _is_one(left):
+                return right
+            if _is_one(right):
+                return left
+            combined = _combine_powers(left, right)
+            if combined is not None:
+                return combined
+        elif node.op == "/":
+            if _is_one(right):
+                return left
+        elif node.op == "pow":
+            if _is_zero(right):
+                return Constant(1.0)
+            if _is_one(right):
+                return left
+            if _is_one(left):
+                return Constant(1.0)
+
+        return BinaryOp(op=node.op, left=left, right=right)
+
+    raise TypeError(f"Unsupported node type: {type(node).__name__}")
+
+
+def _is_zero(node: Node, tol: float = 1e-12) -> bool:
+    return isinstance(node, Constant) and abs(node.value) <= tol
+
+
+def _is_one(node: Node, tol: float = 1e-12) -> bool:
+    return isinstance(node, Constant) and abs(node.value - 1.0) <= tol
+
+
+def _as_int_const(node: Node, tol: float = 1e-9) -> Optional[int]:
+    if not isinstance(node, Constant):
+        return None
+    rounded = int(round(node.value))
+    if abs(node.value - rounded) <= tol:
+        return rounded
+    return None
+
+
+def _combine_powers(left: Node, right: Node) -> Optional[Node]:
+    if left == right:
+        return BinaryOp(op="pow", left=left, right=Constant(2.0))
+
+    if isinstance(left, BinaryOp) and left.op == "pow":
+        base = left.left
+        exp = _as_int_const(left.right)
+        if exp is not None and right == base:
+            return BinaryOp(op="pow", left=base, right=Constant(float(exp + 1)))
+
+    if isinstance(right, BinaryOp) and right.op == "pow":
+        base = right.left
+        exp = _as_int_const(right.right)
+        if exp is not None and left == base:
+            return BinaryOp(op="pow", left=base, right=Constant(float(exp + 1)))
+
+    if (
+        isinstance(left, BinaryOp)
+        and left.op == "pow"
+        and isinstance(right, BinaryOp)
+        and right.op == "pow"
+        and left.left == right.left
+    ):
+        exp_left = _as_int_const(left.right)
+        exp_right = _as_int_const(right.right)
+        if exp_left is not None and exp_right is not None:
+            return BinaryOp(
+                op="pow",
+                left=left.left,
+                right=Constant(float(exp_left + exp_right)),
+            )
+
+    return None
+\end{minted}
+\end{english}
+\section{منطق اصلی برنامه}
+در این فایل ابتدا با \EN{\texttt{argument}} ها تنظیمات موجود را ورودی می‌گیریم
+و سپس یک جمعیت اولیه ساخته و آن را به تعداد مشخص تکامل می‌دهیم. در این
+پیاده‌سازی چون تابع را می‌دانیم ابتدا خطا را بر اساس آن تابع روی داده‌ها حساب
+می‌کنیم و برای مقایسه پرینت می‌کنیم و در نهایت تابع را ساده‌سازی و پرینت کرده
+و سپس نمودار داده‌ها و مقدار پیش‌بینی شده توسط تابع را رسم می‌کنیم. همچنین در
+طول اجرای تکامل علاوه بر پرینت کردن اطلاعات، آن‌ها را در یک فایل
+\EN{\texttt{csv}} نیز ذخیره می‌کنیم.
+
+\begin{english}
+\begin{minted}{python}
+from __future__ import annotations
+
+import argparse
+import random
+from pathlib import Path
+from typing import List, Tuple
+
+from src.data import load_csv_xy
+from src.fitness import mean_squared_error
+from src.ga import EvolutionConfig, evolve_generation, initialize_population
+from src.simplify import simplify
+from src.trees import GenerationConfig, Node
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run symbolic regression via GP.")
+    parser.add_argument("--data", type=Path, required=True, help="CSV with x,y columns.")
+    parser.add_argument("--seed", type=int, default=42, help="RNG seed.")
+    parser.add_argument("--population", type=int, default=100, help="Population size.")
+    parser.add_argument("--generations", type=int, default=50, help="Generations to run.")
+    parser.add_argument("--max-depth", type=int, default=4, help="Max tree depth.")
+    parser.add_argument(
+        "--elitism", type=int, default=1, help="Number of elites to keep."
+    )
+    parser.add_argument(
+        "--crossover-rate", type=float, default=0.9, help="Crossover rate."
+    )
+    parser.add_argument(
+        "--mutation-rate", type=float, default=0.1, help="Mutation rate."
+    )
+    parser.add_argument(
+        "--selection",
+        choices=["tournament", "roulette"],
+        default="tournament",
+        help="Selection method.",
+    )
+    parser.add_argument(
+        "--tournament-size",
+        type=int,
+        default=3,
+        help="Tournament size (if tournament selection).",
+    )
+    parser.add_argument(
+        "--plot-out",
+        type=Path,
+        default=None,
+        help="Optional output path for a target vs prediction plot.",
+    )
+    parser.add_argument(
+        "--log-out",
+        type=Path,
+        default=None,
+        help="Optional CSV path to log best loss per generation.",
+    )
+    return parser.parse_args()
+
+
+def run_evolution(
+    xs: List[float], ys: List[float], seed: int, args: argparse.Namespace
+) -> Tuple[Node, float]:
+    rng = random.Random(seed)
+    gen_config = GenerationConfig(max_depth=args.max_depth)
+    evo_config = EvolutionConfig(
+        population_size=args.population,
+        elitism=args.elitism,
+        crossover_rate=args.crossover_rate,
+        mutation_rate=args.mutation_rate,
+        selection_method=args.selection,
+        tournament_size=args.tournament_size,
+        max_depth=args.max_depth,
+    )
+    population = initialize_population(rng, gen_config, evo_config.population_size)
+    best_tree = None
+    best_loss = float("inf")
+    log_rows = []
+    for generation in range(args.generations):
+        population, evaluated = evolve_generation(
+            population, xs, ys, rng, gen_config, evo_config
+        )
+        if evaluated[0].loss < best_loss:
+            best_loss = evaluated[0].loss
+            best_tree = evaluated[0].tree
+        best_loss_gen = evaluated[0].loss
+        best_expr_gen = evaluated[0].tree
+        print(
+            f"gen={generation:03d} best_loss={evaluated[0].loss:.6f} "
+            f"best_expr={evaluated[0].tree}"
+        )
+        log_rows.append(
+            {
+                "generation": generation,
+                "best_loss": best_loss_gen,
+                "best_expr": str(best_expr_gen),
+            }
+        )
+    if args.log_out is not None:
+        write_log(args.log_out, log_rows)
+    if best_tree is None:
+        raise RuntimeError("No best tree found")
+    return best_tree, best_loss
+
+
+def true_function(x: float) -> float:
+    return x**3 + x**2 + x
+
+
+def main() -> None:
+    args = parse_args()
+    xs, ys = load_csv_xy(args.data)
+    true_preds = [true_function(x) for x in xs]
+    true_loss = mean_squared_error(ys, true_preds)
+    print(f"true_loss={true_loss:.6f}")
+    best_tree, best_loss = run_evolution(xs, ys, args.seed, args)
+    print(f"best_loss={best_loss:.6f}")
+    print(f"best_expr={best_tree}")
+    simplified = simplify(best_tree)
+    if simplified != best_tree:
+        print(f"best_expr_simplified={simplified}")
+    if args.plot_out is not None:
+        preds = [simplified.evaluate(x) for x in xs]
+        save_plot(xs, ys, preds, args.plot_out)
+
+
+def save_plot(
+    xs: List[float], ys: List[float], preds: List[float], out_path: Path
+) -> None:
+    import matplotlib.pyplot as plt
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    plt.figure(figsize=(8, 5))
+    plt.scatter(xs, ys, s=10, alpha=0.4, label="target")
+    plt.scatter(xs, preds, s=10, alpha=0.4, label="prediction")
+    plt.xlabel("x")
+    plt.ylabel("y")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(out_path)
+    print(f"wrote {out_path}")
+
+
+def write_log(out_path: Path, rows: List[dict]) -> None:
+    import csv
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", newline="") as f:
+        writer = csv.DictWriter(
+            f, fieldnames=["generation", "best_loss", "best_expr"]
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"wrote {out_path}")
+
+
+if __name__ == "__main__":
+    main()
+\end{minted}
+\end{english}
+\section{تولید داده ها}
+در این فایل منطق لازم برای تولید داده‌ها پیاده‌سازی شده است. به این صورت که
+ابتدا مقادیر رندومی برای \EN{\texttt{x}} تولید می‌شوند و متناظر با آن‌ها بر اساس
+تابع تعریف شده \EN{\texttt{y}} نسبت داده می‌شود و سپس نویز (تغییرات کوچک برای
+تقریباً همه داده‌ها) و \EN{\texttt{outlier}} (تغییرات بزرگ برای تعداد کمی داده)
+اضافه می‌شود.
+
+\begin{english}
+\begin{minted}{python}
+import argparse
+import csv
+import random
+import statistics
+from pathlib import Path
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Generate a synthetic symbolic regression dataset."
+    )
+    parser.add_argument(
+        "--function",
+        default="nguyen1",
+        choices=["nguyen1"],
+        help="Target function to sample.",
+    )
+    parser.add_argument("--seed", type=int, default=42, help="RNG seed.")
+    parser.add_argument("--samples", type=int, default=5000, help="Number of rows.")
+    parser.add_argument("--low", type=float, default=-5.0, help="Lower x bound.")
+    parser.add_argument("--high", type=float, default=5.0, help="Upper x bound.")
+    parser.add_argument(
+        "--noise",
+        type=float,
+        default=0.05,
+        help="Gaussian noise scale as a fraction of y std.",
+    )
+    parser.add_argument(
+        "--outliers",
+        type=float,
+        default=0.02,
+        help="Fraction of rows to add outliers to.",
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=Path("data/nguyen1.csv"),
+        help="Output CSV path.",
+    )
+    return parser.parse_args()
+
+
+def target_function(name: str, x: float) -> float:
+    if name == "nguyen1":
+        return x**3 + x**2 + x
+    raise ValueError(f"Unknown function: {name}")
+
+
+def main() -> None:
+    args = parse_args()
+    rng = random.Random(args.seed)
+    xs = [rng.uniform(args.low, args.high) for _ in range(args.samples)]
+    y_true = [target_function(args.function, x) for x in xs]
+    std = statistics.pstdev(y_true)
+    noise = [args.noise * std * rng.gauss(0.0, 1.0) for _ in range(args.samples)]
+    ys = [yt + n for yt, n in zip(y_true, noise)]
+
+    n_outliers = int(args.outliers * args.samples)
+    if n_outliers > 0:
+        indices = rng.sample(range(args.samples), n_outliers)
+        for idx in indices:
+            ys[idx] += rng.uniform(-50.0, 50.0)
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["x", "y"])
+        writer.writerows(zip(xs, ys))
+
+    print(f"wrote {args.out} with {args.samples} rows")
+
+
+if __name__ == "__main__":
+    main()
+\end{minted}
+\end{english}
+

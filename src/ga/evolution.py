@@ -21,7 +21,6 @@ class EvolutionConfig:
     selection_method: str = "tournament"
     tournament_size: int = 3
     max_depth: Optional[int] = None
-    max_nodes: Optional[int] = None
     max_crossover_attempts: int = 25
     non_finite_penalty: float = 1e12
     evaluation_method: str = "recursive"
@@ -110,7 +109,6 @@ def evolve_generation(
                 parent_b.tree,
                 rng,
                 max_depth=evolution_config.max_depth,
-                max_nodes=evolution_config.max_nodes,
                 max_attempts=evolution_config.max_crossover_attempts,
             )
             if rng.random() < evolution_config.mutation_rate:

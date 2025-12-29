@@ -1,0 +1,132 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{\PYGZus{}\PYGZus{}future\PYGZus{}\PYGZus{}}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{annotations}
+
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{dataclasses}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{dataclass}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{random}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{typing}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{List}\PYG{p}{,} \PYG{n}{Optional}\PYG{p}{,} \PYG{n}{Sequence}\PYG{p}{,} \PYG{n}{Tuple}
+
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{src}\PYG{n+nn}{.}\PYG{n+nn}{fitness}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{tree\PYGZus{}mse}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{src}\PYG{n+nn}{.}\PYG{n+nn}{ga}\PYG{n+nn}{.}\PYG{n+nn}{operators}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{subtree\PYGZus{}crossover}\PYG{p}{,} \PYG{n}{subtree\PYGZus{}mutation}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{src}\PYG{n+nn}{.}\PYG{n+nn}{ga}\PYG{n+nn}{.}\PYG{n+nn}{selection}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{roulette\PYGZus{}selection}\PYG{p}{,} \PYG{n}{tournament\PYGZus{}selection}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{src}\PYG{n+nn}{.}\PYG{n+nn}{ga}\PYG{n+nn}{.}\PYG{n+nn}{types}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{Individual}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{src}\PYG{n+nn}{.}\PYG{n+nn}{trees}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{Node}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{src}\PYG{n+nn}{.}\PYG{n+nn}{trees}\PYG{n+nn}{.}\PYG{n+nn}{generator}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{GenerationConfig}\PYG{p}{,} \PYG{n}{generate\PYGZus{}random\PYGZus{}tree}
+
+
+\PYG{n+nd}{@dataclass}\PYG{p}{(}\PYG{n}{frozen}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+\PYG{k}{class}\PYG{+w}{ }\PYG{n+nc}{EvolutionConfig}\PYG{p}{:}
+    \PYG{n}{population\PYGZus{}size}\PYG{p}{:} \PYG{n+nb}{int}
+    \PYG{n}{elitism}\PYG{p}{:} \PYG{n+nb}{int} \PYG{o}{=} \PYG{l+m+mi}{1}
+    \PYG{n}{crossover\PYGZus{}rate}\PYG{p}{:} \PYG{n+nb}{float} \PYG{o}{=} \PYG{l+m+mf}{0.9}
+    \PYG{n}{mutation\PYGZus{}rate}\PYG{p}{:} \PYG{n+nb}{float} \PYG{o}{=} \PYG{l+m+mf}{0.1}
+    \PYG{n}{selection\PYGZus{}method}\PYG{p}{:} \PYG{n+nb}{str} \PYG{o}{=} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{tournament}\PYG{l+s+s2}{\PYGZdq{}}
+    \PYG{n}{tournament\PYGZus{}size}\PYG{p}{:} \PYG{n+nb}{int} \PYG{o}{=} \PYG{l+m+mi}{3}
+    \PYG{n}{max\PYGZus{}depth}\PYG{p}{:} \PYG{n}{Optional}\PYG{p}{[}\PYG{n+nb}{int}\PYG{p}{]} \PYG{o}{=} \PYG{k+kc}{None}
+    \PYG{n}{max\PYGZus{}crossover\PYGZus{}attempts}\PYG{p}{:} \PYG{n+nb}{int} \PYG{o}{=} \PYG{l+m+mi}{25}
+    \PYG{n}{non\PYGZus{}finite\PYGZus{}penalty}\PYG{p}{:} \PYG{n+nb}{float} \PYG{o}{=} \PYG{l+m+mf}{1e12}
+    \PYG{n}{evaluation\PYGZus{}method}\PYG{p}{:} \PYG{n+nb}{str} \PYG{o}{=} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{recursive}\PYG{l+s+s2}{\PYGZdq{}}
+
+    \PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{\PYGZus{}\PYGZus{}post\PYGZus{}init\PYGZus{}\PYGZus{}}\PYG{p}{(}\PYG{n+nb+bp}{self}\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{k+kc}{None}\PYG{p}{:}
+        \PYG{k}{if} \PYG{n+nb+bp}{self}\PYG{o}{.}\PYG{n}{population\PYGZus{}size} \PYG{o}{\PYGZlt{}} \PYG{l+m+mi}{1}\PYG{p}{:}
+            \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{population\PYGZus{}size must be \PYGZgt{}= 1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+        \PYG{k}{if} \PYG{n+nb+bp}{self}\PYG{o}{.}\PYG{n}{elitism} \PYG{o}{\PYGZlt{}} \PYG{l+m+mi}{0}\PYG{p}{:}
+            \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{elitism must be \PYGZgt{}= 0}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+        \PYG{k}{if} \PYG{o+ow}{not} \PYG{l+m+mf}{0.0} \PYG{o}{\PYGZlt{}}\PYG{o}{=} \PYG{n+nb+bp}{self}\PYG{o}{.}\PYG{n}{crossover\PYGZus{}rate} \PYG{o}{\PYGZlt{}}\PYG{o}{=} \PYG{l+m+mf}{1.0}\PYG{p}{:}
+            \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{crossover\PYGZus{}rate must be between 0 and 1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+        \PYG{k}{if} \PYG{o+ow}{not} \PYG{l+m+mf}{0.0} \PYG{o}{\PYGZlt{}}\PYG{o}{=} \PYG{n+nb+bp}{self}\PYG{o}{.}\PYG{n}{mutation\PYGZus{}rate} \PYG{o}{\PYGZlt{}}\PYG{o}{=} \PYG{l+m+mf}{1.0}\PYG{p}{:}
+            \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{mutation\PYGZus{}rate must be between 0 and 1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+        \PYG{k}{if} \PYG{n+nb+bp}{self}\PYG{o}{.}\PYG{n}{evaluation\PYGZus{}method} \PYG{o}{!=} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{recursive}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:}
+            \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{evaluation\PYGZus{}method must be }\PYG{l+s+s2}{\PYGZsq{}}\PYG{l+s+s2}{recursive}\PYG{l+s+s2}{\PYGZsq{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{initialize\PYGZus{}population}\PYG{p}{(}
+    \PYG{n}{rng}\PYG{p}{:} \PYG{n}{random}\PYG{o}{.}\PYG{n}{Random}\PYG{p}{,} \PYG{n}{config}\PYG{p}{:} \PYG{n}{GenerationConfig}\PYG{p}{,} \PYG{n}{size}\PYG{p}{:} \PYG{n+nb}{int}
+\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{List}\PYG{p}{[}\PYG{n}{Node}\PYG{p}{]}\PYG{p}{:}
+    \PYG{k}{if} \PYG{n}{size} \PYG{o}{\PYGZlt{}} \PYG{l+m+mi}{1}\PYG{p}{:}
+        \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{size must be \PYGZgt{}= 1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+    \PYG{k}{return} \PYG{p}{[}\PYG{n}{generate\PYGZus{}random\PYGZus{}tree}\PYG{p}{(}\PYG{n}{rng}\PYG{p}{,} \PYG{n}{config}\PYG{p}{)} \PYG{k}{for} \PYG{n}{\PYGZus{}} \PYG{o+ow}{in} \PYG{n+nb}{range}\PYG{p}{(}\PYG{n}{size}\PYG{p}{)}\PYG{p}{]}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{evaluate\PYGZus{}population}\PYG{p}{(}
+    \PYG{n}{population}\PYG{p}{:} \PYG{n}{Sequence}\PYG{p}{[}\PYG{n}{Node}\PYG{p}{]}\PYG{p}{,}
+    \PYG{n}{xs}\PYG{p}{:} \PYG{n}{Sequence}\PYG{p}{[}\PYG{n+nb}{float}\PYG{p}{]}\PYG{p}{,}
+    \PYG{n}{ys}\PYG{p}{:} \PYG{n}{Sequence}\PYG{p}{[}\PYG{n+nb}{float}\PYG{p}{]}\PYG{p}{,}
+    \PYG{n}{non\PYGZus{}finite\PYGZus{}penalty}\PYG{p}{:} \PYG{n+nb}{float} \PYG{o}{=} \PYG{l+m+mf}{1e12}\PYG{p}{,}
+    \PYG{n}{method}\PYG{p}{:} \PYG{n+nb}{str} \PYG{o}{=} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{recursive}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,}
+\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{List}\PYG{p}{[}\PYG{n}{Individual}\PYG{p}{]}\PYG{p}{:}
+    \PYG{k}{return} \PYG{p}{[}
+        \PYG{n}{Individual}\PYG{p}{(}
+            \PYG{n}{tree}\PYG{o}{=}\PYG{n}{tree}\PYG{p}{,}
+            \PYG{n}{loss}\PYG{o}{=}\PYG{n}{tree\PYGZus{}mse}\PYG{p}{(}
+                \PYG{n}{tree}\PYG{p}{,} \PYG{n}{xs}\PYG{p}{,} \PYG{n}{ys}\PYG{p}{,} \PYG{n}{non\PYGZus{}finite\PYGZus{}penalty}\PYG{o}{=}\PYG{n}{non\PYGZus{}finite\PYGZus{}penalty}\PYG{p}{,} \PYG{n}{method}\PYG{o}{=}\PYG{n}{method}
+            \PYG{p}{)}\PYG{p}{,}
+        \PYG{p}{)}
+        \PYG{k}{for} \PYG{n}{tree} \PYG{o+ow}{in} \PYG{n}{population}
+    \PYG{p}{]}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{select\PYGZus{}parent}\PYG{p}{(}
+    \PYG{n}{individuals}\PYG{p}{:} \PYG{n}{List}\PYG{p}{[}\PYG{n}{Individual}\PYG{p}{]}\PYG{p}{,}
+    \PYG{n}{rng}\PYG{p}{:} \PYG{n}{random}\PYG{o}{.}\PYG{n}{Random}\PYG{p}{,}
+    \PYG{n}{method}\PYG{p}{:} \PYG{n+nb}{str}\PYG{p}{,}
+    \PYG{n}{tournament\PYGZus{}size}\PYG{p}{:} \PYG{n+nb}{int}\PYG{p}{,}
+\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{Individual}\PYG{p}{:}
+    \PYG{k}{if} \PYG{n}{method} \PYG{o}{==} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{tournament}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{tournament\PYGZus{}selection}\PYG{p}{(}\PYG{n}{individuals}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{,} \PYG{n}{tournament\PYGZus{}size}\PYG{p}{)}
+    \PYG{k}{if} \PYG{n}{method} \PYG{o}{==} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{roulette}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{:}
+        \PYG{k}{return} \PYG{n}{roulette\PYGZus{}selection}\PYG{p}{(}\PYG{n}{individuals}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{)}
+    \PYG{k}{raise} \PYG{n+ne}{ValueError}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{Unknown selection method: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{method}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{evolve\PYGZus{}generation}\PYG{p}{(}
+    \PYG{n}{population}\PYG{p}{:} \PYG{n}{List}\PYG{p}{[}\PYG{n}{Node}\PYG{p}{]}\PYG{p}{,}
+    \PYG{n}{xs}\PYG{p}{:} \PYG{n}{Sequence}\PYG{p}{[}\PYG{n+nb}{float}\PYG{p}{]}\PYG{p}{,}
+    \PYG{n}{ys}\PYG{p}{:} \PYG{n}{Sequence}\PYG{p}{[}\PYG{n+nb}{float}\PYG{p}{]}\PYG{p}{,}
+    \PYG{n}{rng}\PYG{p}{:} \PYG{n}{random}\PYG{o}{.}\PYG{n}{Random}\PYG{p}{,}
+    \PYG{n}{generation\PYGZus{}config}\PYG{p}{:} \PYG{n}{GenerationConfig}\PYG{p}{,}
+    \PYG{n}{evolution\PYGZus{}config}\PYG{p}{:} \PYG{n}{EvolutionConfig}\PYG{p}{,}
+\PYG{p}{)} \PYG{o}{\PYGZhy{}}\PYG{o}{\PYGZgt{}} \PYG{n}{Tuple}\PYG{p}{[}\PYG{n}{List}\PYG{p}{[}\PYG{n}{Node}\PYG{p}{]}\PYG{p}{,} \PYG{n}{List}\PYG{p}{[}\PYG{n}{Individual}\PYG{p}{]}\PYG{p}{]}\PYG{p}{:}
+    \PYG{n}{evaluated} \PYG{o}{=} \PYG{n}{evaluate\PYGZus{}population}\PYG{p}{(}
+        \PYG{n}{population}\PYG{p}{,}
+        \PYG{n}{xs}\PYG{p}{,}
+        \PYG{n}{ys}\PYG{p}{,}
+        \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{non\PYGZus{}finite\PYGZus{}penalty}\PYG{p}{,}
+        \PYG{n}{method}\PYG{o}{=}\PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{evaluation\PYGZus{}method}\PYG{p}{,}
+    \PYG{p}{)}
+    \PYG{n}{evaluated}\PYG{o}{.}\PYG{n}{sort}\PYG{p}{(}\PYG{n}{key}\PYG{o}{=}\PYG{k}{lambda} \PYG{n}{ind}\PYG{p}{:} \PYG{n}{ind}\PYG{o}{.}\PYG{n}{loss}\PYG{p}{)}
+    \PYG{n}{elites} \PYG{o}{=} \PYG{p}{[}\PYG{n}{ind}\PYG{o}{.}\PYG{n}{tree} \PYG{k}{for} \PYG{n}{ind} \PYG{o+ow}{in} \PYG{n}{evaluated}\PYG{p}{[}\PYG{p}{:} \PYG{n+nb}{min}\PYG{p}{(}\PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{elitism}\PYG{p}{,} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{evaluated}\PYG{p}{)}\PYG{p}{)}\PYG{p}{]}\PYG{p}{]}
+
+    \PYG{n}{next\PYGZus{}population}\PYG{p}{:} \PYG{n}{List}\PYG{p}{[}\PYG{n}{Node}\PYG{p}{]} \PYG{o}{=} \PYG{n+nb}{list}\PYG{p}{(}\PYG{n}{elites}\PYG{p}{)}
+    \PYG{k}{while} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{next\PYGZus{}population}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{population\PYGZus{}size}\PYG{p}{:}
+        \PYG{k}{if} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{random}\PYG{p}{(}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{crossover\PYGZus{}rate} \PYG{o+ow}{and} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{evaluated}\PYG{p}{)} \PYG{o}{\PYGZgt{}}\PYG{o}{=} \PYG{l+m+mi}{2}\PYG{p}{:}
+            \PYG{n}{parent\PYGZus{}a} \PYG{o}{=} \PYG{n}{select\PYGZus{}parent}\PYG{p}{(}
+                \PYG{n}{evaluated}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{,} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{selection\PYGZus{}method}\PYG{p}{,} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{tournament\PYGZus{}size}
+            \PYG{p}{)}
+            \PYG{n}{parent\PYGZus{}b} \PYG{o}{=} \PYG{n}{select\PYGZus{}parent}\PYG{p}{(}
+                \PYG{n}{evaluated}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{,} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{selection\PYGZus{}method}\PYG{p}{,} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{tournament\PYGZus{}size}
+            \PYG{p}{)}
+            \PYG{n}{child\PYGZus{}a}\PYG{p}{,} \PYG{n}{child\PYGZus{}b} \PYG{o}{=} \PYG{n}{subtree\PYGZus{}crossover}\PYG{p}{(}
+                \PYG{n}{parent\PYGZus{}a}\PYG{o}{.}\PYG{n}{tree}\PYG{p}{,}
+                \PYG{n}{parent\PYGZus{}b}\PYG{o}{.}\PYG{n}{tree}\PYG{p}{,}
+                \PYG{n}{rng}\PYG{p}{,}
+                \PYG{n}{max\PYGZus{}depth}\PYG{o}{=}\PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{max\PYGZus{}depth}\PYG{p}{,}
+                \PYG{n}{max\PYGZus{}attempts}\PYG{o}{=}\PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{max\PYGZus{}crossover\PYGZus{}attempts}\PYG{p}{,}
+            \PYG{p}{)}
+            \PYG{k}{if} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{random}\PYG{p}{(}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{mutation\PYGZus{}rate}\PYG{p}{:}
+                \PYG{n}{child\PYGZus{}a} \PYG{o}{=} \PYG{n}{subtree\PYGZus{}mutation}\PYG{p}{(}\PYG{n}{child\PYGZus{}a}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{,} \PYG{n}{generation\PYGZus{}config}\PYG{p}{)}
+            \PYG{k}{if} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{random}\PYG{p}{(}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{mutation\PYGZus{}rate}\PYG{p}{:}
+                \PYG{n}{child\PYGZus{}b} \PYG{o}{=} \PYG{n}{subtree\PYGZus{}mutation}\PYG{p}{(}\PYG{n}{child\PYGZus{}b}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{,} \PYG{n}{generation\PYGZus{}config}\PYG{p}{)}
+            \PYG{n}{next\PYGZus{}population}\PYG{o}{.}\PYG{n}{append}\PYG{p}{(}\PYG{n}{child\PYGZus{}a}\PYG{p}{)}
+            \PYG{k}{if} \PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{next\PYGZus{}population}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{population\PYGZus{}size}\PYG{p}{:}
+                \PYG{n}{next\PYGZus{}population}\PYG{o}{.}\PYG{n}{append}\PYG{p}{(}\PYG{n}{child\PYGZus{}b}\PYG{p}{)}
+        \PYG{k}{else}\PYG{p}{:}
+            \PYG{n}{parent} \PYG{o}{=} \PYG{n}{select\PYGZus{}parent}\PYG{p}{(}
+                \PYG{n}{evaluated}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{,} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{selection\PYGZus{}method}\PYG{p}{,} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{tournament\PYGZus{}size}
+            \PYG{p}{)}
+            \PYG{n}{child} \PYG{o}{=} \PYG{n}{parent}\PYG{o}{.}\PYG{n}{tree}
+            \PYG{k}{if} \PYG{n}{rng}\PYG{o}{.}\PYG{n}{random}\PYG{p}{(}\PYG{p}{)} \PYG{o}{\PYGZlt{}} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{mutation\PYGZus{}rate}\PYG{p}{:}
+                \PYG{n}{child} \PYG{o}{=} \PYG{n}{subtree\PYGZus{}mutation}\PYG{p}{(}\PYG{n}{child}\PYG{p}{,} \PYG{n}{rng}\PYG{p}{,} \PYG{n}{generation\PYGZus{}config}\PYG{p}{)}
+            \PYG{n}{next\PYGZus{}population}\PYG{o}{.}\PYG{n}{append}\PYG{p}{(}\PYG{n}{child}\PYG{p}{)}
+
+    \PYG{k}{return} \PYG{n}{next\PYGZus{}population}\PYG{p}{[}\PYG{p}{:} \PYG{n}{evolution\PYGZus{}config}\PYG{o}{.}\PYG{n}{population\PYGZus{}size}\PYG{p}{]}\PYG{p}{,} \PYG{n}{evaluated}
+\end{MintedVerbatim}

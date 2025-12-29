@@ -14,8 +14,11 @@
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{tcolorbox}
+\usepackage{minted}
 \usepackage{pgfplots}
 \usepackage{tikz}
+
+\tcbuselibrary{skins, breakable}
 
 \pgfplotsset{compat=1.18}
 \geometry{a4paper, margin=28mm}
@@ -27,6 +30,10 @@
 \definecolor{Muted}{HTML}{6B7280}
 \definecolor{Accent}{HTML}{0F766E}
 \definecolor{AccentLight}{HTML}{D1FAE5}
+\definecolor{CodeBg}{HTML}{F8FAFC}
+\definecolor{CodeFrame}{HTML}{E2E8F0}
+
+\usemintedstyle{friendly}
 
 \ifrtl
   \setdefaultlanguage{farsi}
@@ -107,4 +114,18 @@
   right=8pt,
   top=8pt,
   bottom=8pt
+}
+
+\setminted{
+  fontsize=\footnotesize,
+  linenos,
+  numbersep=6pt,
+  breaklines,
+  breakanywhere,
+  autogobble,
+  tabsize=2,
+  frame=lines,
+  framesep=4pt,
+  rulecolor=\color{CodeFrame},
+  bgcolor=CodeBg
 }

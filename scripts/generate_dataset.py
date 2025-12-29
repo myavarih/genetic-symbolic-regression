@@ -22,13 +22,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--noise",
         type=float,
-        default=0.00,
+        default=0.05,
         help="Gaussian noise scale as a fraction of y std.",
     )
     parser.add_argument(
         "--outliers",
         type=float,
-        default=0.00,
+        default=0.02,
         help="Fraction of rows to add outliers to.",
     )
     parser.add_argument(

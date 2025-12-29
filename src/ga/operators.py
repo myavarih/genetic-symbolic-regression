@@ -71,20 +71,8 @@ def tree_depth(node: Node) -> int:
     return 0
 
 
-def tree_size(node: Node) -> int:
-    if isinstance(node, UnaryOp):
-        return 1 + tree_size(node.child)
-    if isinstance(node, BinaryOp):
-        return 1 + tree_size(node.left) + tree_size(node.right)
-    return 1
-
-
-def _within_limits(
-    node: Node, max_depth: Optional[int], max_nodes: Optional[int]
-) -> bool:
+def _within_limits(node: Node, max_depth: Optional[int]) -> bool:
     if max_depth is not None and tree_depth(node) > max_depth:
-        return False
-    if max_nodes is not None and tree_size(node) > max_nodes:
         return False
     return True
 
@@ -94,7 +82,6 @@ def subtree_crossover(
     parent_b: Node,
     rng: random.Random,
     max_depth: Optional[int] = None,
-    max_nodes: Optional[int] = None,
     max_attempts: int = 25,
 ) -> Tuple[Node, Node]:
     if max_attempts < 1:
@@ -106,11 +93,11 @@ def subtree_crossover(
         subtree_b = get_subtree(parent_b, path_b)
         child_a = replace_subtree(parent_a, path_a, subtree_b)
         child_b = replace_subtree(parent_b, path_b, subtree_a)
-        if _within_limits(child_a, max_depth, max_nodes) and _within_limits(
-            child_b, max_depth, max_nodes
+        if _within_limits(child_a, max_depth) and _within_limits(
+            child_b, max_depth
         ):
             return child_a, child_b
-        if max_depth is None and max_nodes is None:
+        if max_depth is None:
             return child_a, child_b
     return parent_a, parent_b
 
