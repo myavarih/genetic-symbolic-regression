@@ -53,3 +53,7 @@
 \contentsline {chapter}{\numberline {\LRE {۴}}آزمایش‌ها}{\LRE {۲۹}}{chapter.4}%
 \contentsline {section}{\numberline {\LRE {۴}.\LRE {۱}}اثر اندازه جمعیت}{\LRE {۲۹}}{section.4.1}%
 \contentsline {section}{\numberline {\LRE {۴}.\LRE {۲}}حذف عملگر}{\LRE {۲۹}}{section.4.2}%
+\contentsline {chapter}{\numberline {\LRE {۵}}تصاویر نتایج}{\LRE {۳۰}}{chapter.5}%
+\contentsline {section}{\numberline {\LRE {۵}.\LRE {۱}}برازش تابع}{\LRE {۳۰}}{section.5.1}%
+\contentsline {section}{\numberline {\LRE {۵}.\LRE {۲}}اثر اندازه جمعیت}{\LRE {۳۰}}{section.5.2}%
+\contentsline {section}{\numberline {\LRE {۵}.\LRE {۳}}حذف عملگر}{\LRE {۳۰}}{section.5.3}%

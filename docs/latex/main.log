@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2026/dev/Arch Linux) (preloaded format=xelatex 2025.12.16)  29 DEC 2025 15:43
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2026/dev/Arch Linux) (preloaded format=xelatex 2025.12.16)  29 DEC 2025 16:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2334,11 +2334,11 @@ NerdFontMono-Regular.ttf(0)/m/n/10.95 evaluate[] []\TU/Peyda-Regular.ttf(2)/b/n
 \pydata@fh@_FAD58DE7366495DB4650CFEFAC2FCD61.data.minted=\write7
 \openout7 = `_FAD58DE7366495DB4650CFEFAC2FCD61.data.minted'.
 
-runsystem(latexminted config  --timestamp 20251229154341 FAD58DE7366495DB4650CF
+runsystem(latexminted config  --timestamp 20251229161730 FAD58DE7366495DB4650CF
 EFAC2FCD61)...executed safely (allowed).
 
 (./_FAD58DE7366495DB4650CFEFAC2FCD61.config.minted)
-runsystem(latexminted cleanconfig  --timestamp 20251229154341 FAD58DE7366495DB4
+runsystem(latexminted cleanconfig  --timestamp 20251229161730 FAD58DE7366495DB4
 650CFEFAC2FCD61)...executed safely (allowed).
 
 
@@ -2450,20 +2450,20 @@ insMonoNerdFontMono-Regular.ttf(0)/m/n/10.95 simplify_once[][]
 
 [28]
 فصل \LRE {۴}.
-)
-Overfull \hbox (7.62755pt too wide) in paragraph at lines 9--16
+) (./sections/05-figures.tex
+Overfull \hbox (7.62755pt too wide) in paragraph at lines 9--1
 []\TU/Peyda-Regular.ttf(2)/b/n/10.95 حذف یک عملگر اگر آن عملگر جزو عملگرهای مور
 د استفاده در تابع جواب باشد موجب کاهش کارایی می‌شود[]
  []
 
 
-Overfull \hbox (6.42311pt too wide) in paragraph at lines 9--16
+Overfull \hbox (6.42311pt too wide) in paragraph at lines 9--1
 []\TU/Peyda-Regular.ttf(2)/b/n/10.95 و اگر جزو آن‌ها نباشد از لحاظ تئوری باید م
 وجب بهبود عملکرد شود چون انتخاب‌ها را کمتر کرده و باعث می‌شود[]
  []
 
 
-Overfull \hbox (0.64876pt too wide) in paragraph at lines 9--16
+Overfull \hbox (0.64876pt too wide) in paragraph at lines 9--1
 []\TU/Peyda-Regular.ttf(2)/b/n/10.95 زودتر به سمت جواب درست همگرا شویم البته با
 ز به دلیل رندوم بودن الگوریتم ممکن است این نتیجه همیشه[]
  []
@@ -2472,7 +2472,21 @@ Overfull \hbox (0.64876pt too wide) in paragraph at lines 9--16
 
 [29
 
-] (./main.aux)
+]
+فصل \LRE {۵}.
+File: ../plots/nguyen1_fit.png Graphic file (type bmp)
+<../plots/nguyen1_fit.png>
+File: ../plots/nguyen1_population.png Graphic file (type bmp)
+<../plots/nguyen1_population.png>
+File: ../plots/nguyen1_operator_removal.png Graphic file (type bmp)
+<../plots/nguyen1_operator_removal.png>
+)
+
+[30
+
+]
+
+[31] (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -2482,15 +2496,15 @@ L3 programming layer <2025-01-18>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4F92610C1B92C9B8C25D9F407C63B630;5311.
+(rerunfilecheck)             Checksum: 9A5E1BA3014E664F4C6A94F1FCFD4A19;5932.
  ) 
 Here is how much of TeX's memory you used:
- 50666 strings out of 475836
- 1287599 string characters out of 5775613
- 1930773 words of memory out of 5000000
- 72802 multiletter control sequences out of 15000+600000
+ 50712 strings out of 475836
+ 1288949 string characters out of 5775613
+ 1931414 words of memory out of 5000000
+ 72840 multiletter control sequences out of 15000+600000
  563136 words of font info for 85 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  103i,11n,104p,1249b,1987s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (30 pages).
+Output written on main.pdf (32 pages).
